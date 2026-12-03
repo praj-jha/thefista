@@ -19,7 +19,7 @@ export const articles: Article[] = [
   // 0 — Puneet Superstar episode (Dec 3, 2026)
   {
     id: 'puneet-superstar-saurabh-nigam-show',
-    title: 'Puneet Superstar Brings the Roasts, Saurabh Nigam Brings the Charm on YouTube',
+    title: 'Puneet Superstar Brings the Roasts, The Saurabh Nigam Show Brings the Charm on YouTube',
     excerpt:
       'Puneet Superstar’s outspoken humour meets Saurabh Nigam’s courtesy and playful calm in a lively episode of The Saurabh Nigam Show that ranges from love interests to influencers and Bollywood.',
     content: `<p><strong>New Delhi:</strong> There is plenty of laughter in Puneet Superstar’s appearance on The Saurabh Nigam Show, and much of the episode’s appeal comes from the rapport between guest and host. Puneet’s outspoken humour finds an easy rhythm with Saurabh Nigam’s courtesy, playful responses and relaxed presence.</p>
