@@ -17,7 +17,32 @@ const categories = [
   { id: "bollywood", name: "Bollywood", slug: "bollywood", color: "#9333EA", desk: "Culture", description: "Film, streaming, music and the people behind them." }
 ];
 const articles = [
-  // 0 — Kabir Grover episode (Nov 18, 2026)
+  // 0 — Puneet Superstar episode (Dec 3, 2026)
+  {
+    id: "puneet-superstar-saurabh-nigam-show",
+    title: "Puneet Superstar Brings the Roasts, Saurabh Nigam Brings the Charm on YouTube",
+    excerpt: "Puneet Superstar’s outspoken humour meets Saurabh Nigam’s courtesy and playful calm in a lively episode of The Saurabh Nigam Show that ranges from love interests to influencers and Bollywood.",
+    content: `<p><strong>New Delhi:</strong> There is plenty of laughter in Puneet Superstar’s appearance on The Saurabh Nigam Show, and much of the episode’s appeal comes from the rapport between guest and host. Puneet’s outspoken humour finds an easy rhythm with Saurabh Nigam’s courtesy, playful responses and relaxed presence.</p>
+<p>From talking about his love interest to sharing candid opinions on influencers and Bollywood, Puneet gives the conversation a distinctly mischievous energy. His expressive storytelling and readiness to speak his mind turn familiar entertainment topics into material for an amusing exchange. The personal revelations add another layer, bringing his own life into a discussion that ranges freely across the people and personalities of the entertainment world.</p>
+<p>Saurabh contributes something equally valuable: an atmosphere in which his guest appears comfortable being himself. His questions are polite, his manner welcoming, and his interest in the answers keeps the exchange moving. He allows Puneet to finish a story and gives an amusing moment enough room to land. That patience makes the conversation easy to follow and enjoyable to watch.</p>
+<p>The host’s humorous side also comes through. Saurabh joins the fun with a light touch, responding to Puneet’s energy while maintaining his own composure. There is an ease to the banter that makes the episode feel like two people enjoying a conversation. His ability to share a laugh and then guide the discussion towards another subject gives the interaction a pleasing pace.</p>
+<p>Saurabh also cuts a handsome figure on screen. His well-groomed appearance, athletic presence and relaxed body language lend him a polished screen presence. His warm manner completes the impression, making him an approachable host who looks comfortable in front of the camera.</p>
+<p>Puneet, meanwhile, supplies the episode’s unpredictable turns. A discussion about public figures can suddenly become a personal disclosure, followed by another sharp observation or playful roast. His willingness to move between these subjects gives Saurabh plenty to respond to and keeps their interaction lively.</p>
+<p>The episode, available on YouTube, makes a strong case for the value of chemistry in a podcast. Puneet has the freedom to be candid, and Saurabh’s politeness and humour help sustain that freedom. Their shared moments of amusement give this conversation its character—and give viewers a chance to enjoy the host’s playful side alongside his guest’s unfiltered personality.</p>`,
+    category: "bollywood",
+    imageUrl: "/images/articles/puneet-superstar-saurabh-nigam-show.jpg",
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: "Puneet Superstar in a paint-splashed leather jacket gesturing mid-story beside host Saurabh Nigam in a black T-shirt on the set of The Saurabh Nigam Show",
+    imageCredit: "The Fista",
+    author: "The Fista Desk",
+    publishedAt: "Dec 3, 2026",
+    publishedTime: "13:50",
+    readTime: "3 min read",
+    isFeatured: true,
+    isTrending: true
+  },
+  // 1 — Kabir Grover episode (Nov 18, 2026)
   {
     id: "kabir-grover-saurabh-nigam-show",
     title: "From Aviation to Fitness: Kabir Grover on The Saurabh Nigam Show",
