@@ -2,12 +2,14 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Facebook, Twitter, Linkedin, Link2, MessageCircle, Mail, Check } from 'lucide-react';
 import { articles, categories, getTrendingArticles } from '../data/articles';
 import { useState, useEffect } from 'react';
-import { SectionHead, StandardStory, CompactStory, RankedList, NewsletterBox } from '../components/news';
+import { SectionHead, StandardStory, CompactStory, RankedList, NewsletterBox, KeyPoints } from '../components/news';
 import Seo from '../seo/Seo';
 import { buildArticleSeo } from '../seo/builders';
-import { toISODate } from '../seo/config';
+import { absoluteUrl, toISODate } from '../seo/config';
 import NotFoundPage from './NotFoundPage';
 import { imageSrcSet } from '../lib/images';
+import { articlePath, categoryPath } from '../lib/paths';
+import { timeLabel } from '../lib/time';
 
 function ReadingProgress() {
     const [progress, setProgress] = useState(0);
@@ -46,7 +48,7 @@ export default function ArticlePage() {
         return <NotFoundPage />;
     }
 
-    const articleUrl = typeof window !== 'undefined' ? window.location.href : `https://thefista.in/article/${article.id}`;
+    const articleUrl = absoluteUrl(articlePath(article.id));
     const encodedUrl = encodeURIComponent(articleUrl);
     const encodedTitle = encodeURIComponent(article.title);
     const encodedExcerpt = encodeURIComponent(article.excerpt);
@@ -89,7 +91,7 @@ export default function ArticlePage() {
     const imageCredit = article.imageCredit || 'The Fista';
     const heroSrcSet = imageSrcSet(article);
     const sectionName = category?.name || article.category;
-    const sectionPath = `/category/${category?.slug || article.category}`;
+    const sectionPath = categoryPath(category?.slug || article.category);
 
     const shareButtons = (
         <div className="flex items-center gap-1.5">
@@ -150,9 +152,19 @@ export default function ArticlePage() {
                                     <div className="leading-tight">
                                         <p className="text-[15px]">By <span className="font-bold">{article.author}</span></p>
                                         <p className="meta mt-1">
-                                            <time dateTime={toISODate(article.publishedAt)}>{article.publishedAt}</time>
+                                            <time dateTime={toISODate(article.publishedAt, article.publishedTime)}>
+                                                {article.publishedAt}{article.publishedTime && `, ${timeLabel(article.publishedTime)} IST`}
+                                            </time>
                                             <span className="mx-1.5">·</span>{article.readTime}
                                         </p>
+                                        {article.updatedAt && (
+                                            <p className="meta mt-0.5">
+                                                Updated{' '}
+                                                <time dateTime={toISODate(article.updatedAt, article.updatedTime)}>
+                                                    {article.updatedAt}{article.updatedTime && `, ${timeLabel(article.updatedTime)} IST`}
+                                                </time>
+                                            </p>
+                                        )}
                                     </div>
                                 </div>
                                 {shareButtons}
@@ -185,10 +197,25 @@ export default function ArticlePage() {
                             </figcaption>
                         </figure>
 
+                        {article.highlights && <KeyPoints points={article.highlights} className="max-w-[680px] mt-8" />}
+
                         <div
                             className="article-prose max-w-[680px] mt-8"
                             dangerouslySetInnerHTML={{ __html: article.content }}
                         />
+
+                        {article.sources && article.sources.length > 0 && (
+                            <aside className="max-w-[680px] mt-2 text-[15px] text-neutral-600" aria-label="Sources">
+                                <p className="kicker text-neutral-500">Sources</p>
+                                <ul className="mt-2 space-y-1">
+                                    {article.sources.map(source => (
+                                        <li key={source.url}>
+                                            <a href={source.url} target="_blank" rel="noopener nofollow" className="underline decoration-neutral-300 underline-offset-2 hover:text-primary">{source.name}</a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </aside>
+                        )}
 
                         {/* Topics + share */}
                         <div className="max-w-[680px] mt-10 pt-5 border-t-[3px] border-secondary flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -204,7 +231,7 @@ export default function ArticlePage() {
                         {/* Prev / Next */}
                         <div className="max-w-[680px] mt-8 grid sm:grid-cols-2 gap-px bg-neutral-200 border border-neutral-200">
                             {prevArticle ? (
-                                <Link to={`/article/${prevArticle.id}`} className="story-link group bg-white p-5">
+                                <Link to={articlePath(prevArticle.id)} className="story-link group bg-white p-5">
                                     <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-neutral-500 flex items-center gap-1 mb-2">
                                         <ArrowLeft className="w-3.5 h-3.5" /> Previous
                                     </span>
@@ -212,7 +239,7 @@ export default function ArticlePage() {
                                 </Link>
                             ) : <div className="bg-white hidden sm:block" />}
                             {nextArticle ? (
-                                <Link to={`/article/${nextArticle.id}`} className="story-link group bg-white p-5 sm:text-right">
+                                <Link to={articlePath(nextArticle.id)} className="story-link group bg-white p-5 sm:text-right">
                                     <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-neutral-500 flex items-center gap-1 sm:justify-end mb-2">
                                         Next <ArrowRight className="w-3.5 h-3.5" />
                                     </span>

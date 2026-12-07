@@ -1,8 +1,10 @@
-import type { Article, CategoryInfo, LiveMatch } from '../types';
+import type { Article, CategoryInfo } from '../types';
+import { toISODate } from '../seo/config';
 
 // Ordered as they appear in navigation. A section only shows up in the nav,
 // sitemap and prerendered routes once it has at least one article.
 export const categories: CategoryInfo[] = [
+  { id: 'india', name: 'India', slug: 'india', color: '#C8361B', desk: 'News', description: 'Breaking news and reporting from across the states.' },
   { id: 'politics', name: 'Politics', slug: 'politics', color: '#1D4ED8', desk: 'News', description: 'Parliament, elections, policy and the people who shape them.' },
   { id: 'world', name: 'World', slug: 'world', color: '#0F766E', desk: 'World', description: 'Geopolitics, diplomacy, conflict and global affairs.' },
   { id: 'business', name: 'Business', slug: 'business', color: '#B45309', desk: 'Business', description: 'Markets, economy, trade and corporate India.' },
@@ -16,6 +18,128 @@ export const categories: CategoryInfo[] = [
 ];
 
 export const articles: Article[] = [
+  // Odisha spurious liquor tragedy (Lead — Dec 7, 2026)
+  {
+    id: 'odisha-balasore-spurious-liquor-deaths',
+    title: 'Odisha Hooch Tragedy: Balasore Death Toll Rises to 41 as Crime Branch Traces Liquor to Mayurbhanj',
+    excerpt:
+      'Police say 41 people have died and 146 remain in hospital after drinking suspected methanol-laced country liquor in Balasore. The official state count is 35.',
+    content: `<p><strong>Bhubaneswar:</strong> The number of people killed after drinking suspected spurious country liquor in Odisha’s Balasore district has risen to 41, according to police figures reported on Sunday, making it one of the deadliest illicit-liquor incidents in the state in recent years. Of the dead, 36 were from Balasore and five from neighbouring Bhadrak district.</p>
+<p>The state government’s official toll stood at 35. Officials have attributed the gap to the criteria used to record a death as linked to the liquor, and both figures may change as patients continue to be treated.</p>
+<p>Around 350 people have been admitted to hospitals since residents of the Simulia area began falling ill after drinking locally sold country liquor on the night of December 2. As of Sunday, 146 were still under treatment. The first reports on December 4 put the toll at 15; it has climbed steadily since.</p>
+<h2>What investigators have found so far</h2>
+<p>The Odisha Crime Branch has taken over the investigation. Crime Branch Inspector General Sarthak Sarangi said the liquor had been brought from Mayurbhanj district and distributed in Balasore, and three teams have been formed to trace the source and the distribution network.</p>
+<p>Doctors treating patients suspect methanol contamination. Samples of the liquor have been sent for forensic examination and laboratory confirmation is awaited. Investigators are also examining whether anything else consumed by the victims contributed.</p>
+<h2>Government response</h2>
+<ul>
+  <li><strong>Deadline for the probe:</strong> Chief Minister Mohan Charan Majhi has directed the Crime Branch to complete its investigation within two months so the case can be tried in a fast-track court.</li>
+  <li><strong>Judicial inquiry:</strong> A separate judicial inquiry has been ordered into the incident.</li>
+  <li><strong>Suspensions:</strong> Seven excise officials have been suspended, including a deputy excise superintendent whose husband, a liquor trader, is reported to be absconding.</li>
+  <li><strong>Crackdown:</strong> The state says a four-day statewide drive against illicit liquor has led to 581 arrests in 1,130 cases.</li>
+</ul>
+<h2>Opposition demands</h2>
+<p>The opposition Biju Janata Dal has demanded compensation of ₹25 lakh for the family of each person who died and called for the resignation of the state’s Excise Minister. No compensation amount had been announced by the government at the time of publication.</p>
+<h2>What is methanol poisoning?</h2>
+<p>Methanol is an industrial alcohol that is sometimes used to adulterate cheap liquor. The body breaks it down into formic acid, which attacks the optic nerve and disrupts the body’s chemistry. Symptoms can be delayed by 12 to 24 hours and include headache, vomiting, abdominal pain, blurred vision or blindness and difficulty breathing. Treatment is time-critical: anyone who has drunk suspect liquor and develops these symptoms should go to a hospital immediately, even if they initially felt well.</p>
+<p><em>This is a developing story. The Fista will update the figures as officials release them.</em></p>`,
+    category: 'india',
+    imageUrl: '/images/articles/odisha-balasore-spurious-liquor-deaths.jpg',
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: 'Entrance to the office of the Sub-Divisional Police Officer in Balasore, Odisha',
+    imageCredit: 'ᱤᱧ ᱢᱟᱛᱟᱞ / Wikimedia Commons',
+    imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:District_Police_Office_entrance,_Balasore,_Odisha_(29933).jpg',
+    imageLicenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    author: 'The Fista Desk',
+    publishedAt: 'Dec 7, 2026',
+    publishedTime: '14:12',
+    readTime: '4 min read',
+    isFeatured: true,
+    isTrending: true,
+    isBreaking: true,
+    highlights: [
+      'Police put the toll at 41 (36 in Balasore, five in Bhadrak); the state’s official count is 35.',
+      '146 people remain in hospital out of around 350 admitted since the night of December 2.',
+      'The Crime Branch says the liquor came from Mayurbhanj district; doctors suspect methanol.',
+      'Seven excise officials suspended, a judicial inquiry ordered and a two-month deadline set for the probe.',
+    ],
+    stats: [
+      { value: '41', label: 'deaths reported by police in the Balasore hooch tragedy' },
+      { value: '146', label: 'people still in hospital in Odisha' },
+    ],
+    timeline: [
+      { date: 'Dec 2', text: 'Residents of the Simulia area fall ill after drinking locally sold country liquor' },
+      { date: 'Dec 4', text: 'First reports put the death toll at 15' },
+      { date: 'Dec 5', text: 'Toll climbs to 37 as five more patients die in hospital' },
+      { date: 'Dec 6', text: 'Police put the toll at 41; 146 still under treatment' },
+    ],
+    tags: ['Odisha hooch tragedy', 'Balasore spurious liquor', 'methanol poisoning', 'Odisha Crime Branch', 'Mohan Charan Majhi'],
+    sources: [
+      { name: 'The Star (Reuters)', url: 'https://www.thestar.com.my/news/world/2026/12/04/at-least-15-dead-in-india039s-odisha-from-suspected-fake-liquor' },
+      { name: 'The Daily Pioneer', url: 'https://dailypioneer.com/india/odisha-spurious-liquor-death-toll-rises-37-balasore' },
+      { name: 'The Logical Indian', url: 'https://thelogicalindian.com/odisha-hooch-liquor-tragedy-136363/' },
+      { name: 'News Today', url: 'https://newstodaynet.com/2026/12/07/odisha-liquor-deaths-rise-to-41-hundreds-hospitalised/' },
+    ],
+  },
+
+  // RBI December policy (Dec 7, 2026)
+  {
+    id: 'rbi-hikes-repo-rate-50-bps-december-2026',
+    title: 'RBI Hikes Repo Rate by 50 bps to 6%: What the Biggest Increase Since 2022 Means for Your EMI',
+    excerpt:
+      'With retail inflation above the 6% ceiling for the first time in two years, the RBI delivered a sharper-than-expected hike. What it means for borrowers and savers.',
+    content: `<p><strong>Mumbai:</strong> The Reserve Bank of India raised its benchmark repo rate by 50 basis points to 6% on Friday, December 4, its largest single increase since September 2022 and double the 25 basis points most economists had expected.</p>
+<p>The move takes the repo rate up from 5.50% and follows a 25-basis-point hike in October that began the current tightening cycle, bringing the cumulative increase to 75 basis points. The Monetary Policy Committee (MPC), headed by Governor Sanjay Malhotra, kept its stance of calibrated tightening.</p>
+<h2>Why the RBI moved so sharply</h2>
+<p>Governor Malhotra said headline retail (CPI) inflation rose to 6.1% in October, breaching the upper end of the RBI’s 2–6% tolerance band for the first time in two years. The central bank now projects inflation at 5.3% for 2026-27, up from its October estimate, with the third quarter at 6.3% and the fourth quarter at 6.1%.</p>
+<p>Malhotra said the size and duration of any further increases would depend on incoming data, signalling that the committee has not committed to another move of the same scale.</p>
+<h2>Growth forecast raised</h2>
+<p>Despite tightening policy, the RBI raised its GDP growth forecast for 2026-27 to 7.5% from 7.1%. The Governor said the hike was not expected to have a significant impact on growth.</p>
+<h2>The key rates after the decision</h2>
+<ul>
+  <li><strong>Repo rate:</strong> 6.00% (up from 5.50%)</li>
+  <li><strong>Standing Deposit Facility (SDF):</strong> 5.75%</li>
+  <li><strong>Marginal Standing Facility (MSF) and Bank Rate:</strong> 6.25%</li>
+</ul>
+<h2>What it means for your home loan EMI</h2>
+<p>Most new floating-rate home loans in India are linked to an external benchmark, usually the repo rate, so a hike is generally passed on when the loan next resets. How soon that happens depends on your lender and the reset terms in your loan agreement.</p>
+<p>As an illustration, on a ₹50 lakh loan over 20 years, a rise in the interest rate from 8.5% to 9% would lift the monthly EMI from about ₹43,391 to ₹44,986 — roughly ₹1,595 more each month. On a ₹30 lakh loan with the same tenure, the increase is about ₹957 a month. Many banks extend the tenure rather than raise the EMI unless the borrower asks otherwise, which keeps the monthly payment flat but increases total interest paid.</p>
+<h2>What it means for savers</h2>
+<p>Rising policy rates usually feed through to higher fixed-deposit rates over the following weeks, although banks do not move in lockstep. Savers looking to lock in deposits may find better rates as lenders compete for funds.</p>
+<p><em>Figures are taken from the RBI’s December 4 policy announcement as reported by the outlets listed below. The EMI examples are illustrative and use standard loan arithmetic; check your lender’s terms for your actual rate.</em></p>`,
+    category: 'business',
+    imageUrl: '/images/articles/rbi-hikes-repo-rate-50-bps-december-2026.jpg',
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: 'The gates of the Reserve Bank of India’s central office in Mumbai, with the RBI emblem above the entrance',
+    imageCredit: 'Pinakpani / Wikimedia Commons',
+    imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Tower_and_building_of_Reserve_Bank_of_India,_Mumbai_04.jpg',
+    imageLicenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    author: 'The Fista Business Desk',
+    publishedAt: 'Dec 7, 2026',
+    publishedTime: '14:12',
+    readTime: '4 min read',
+    isFeatured: true,
+    isTrending: true,
+    highlights: [
+      'Repo rate raised 50 basis points to 6% — the biggest single hike since September 2022.',
+      'Retail inflation hit 6.1% in October, above the RBI’s 6% upper limit for the first time in two years.',
+      'Growth forecast for 2026-27 raised to 7.5%; inflation forecast raised to 5.3%.',
+      'Floating-rate EMIs rise at the next reset — about ₹1,595 a month more on a ₹50 lakh, 20-year loan.',
+    ],
+    stats: [
+      { value: '6.00%', label: 'RBI repo rate after a 50 bps hike' },
+      { value: '6.1%', label: 'October retail inflation, above the RBI’s 6% ceiling' },
+    ],
+    tags: ['RBI repo rate hike', 'RBI monetary policy December 2026', 'home loan EMI', 'Sanjay Malhotra', 'inflation'],
+    sources: [
+      { name: 'Business Standard', url: 'https://www.business-standard.com/finance/news/rbi-mpc-december-2026-repo-rate-hike-inflation-gdp-growth-126120400246_1.html' },
+      { name: 'Business Standard', url: 'https://www.business-standard.com/economy/news/rbi-mpc-raises-fy27-inflation-forecast-to-5-3-projects-gdp-growth-at-7-5-126120400215_1.html' },
+      { name: 'The Statesman', url: 'https://www.thestatesman.com/business/rbi-monetary-policy-december-2026-repo-rate-raised-by-50-bps-to-6-gdp-forecast-upgraded-1503670520.html' },
+      { name: 'Upstox', url: 'https://upstox.com/news/market-news/economy/rbi-mpc-meeting-live-updates-governor-sanjay-malhotra-speech-address-highlights-repo-rate-december-4-2026/liveblog-204453/' },
+    ],
+  },
+
   // 0 — Puneet Superstar episode (Dec 3, 2026)
   {
     id: 'puneet-superstar-saurabh-nigam-show',
@@ -39,6 +163,7 @@ export const articles: Article[] = [
     publishedAt: 'Dec 3, 2026',
     publishedTime: '13:50',
     readTime: '3 min read',
+    isPromoted: true,
     isFeatured: true,
     isTrending: true,
   },
@@ -68,6 +193,7 @@ export const articles: Article[] = [
     publishedAt: 'Nov 18, 2026',
     publishedTime: '11:12',
     readTime: '4 min read',
+    isPromoted: true,
     isFeatured: true,
     isTrending: true,
   },
@@ -123,6 +249,7 @@ export const articles: Article[] = [
     publishedAt: 'Nov 5, 2026',
     publishedTime: '22:00',
     readTime: '5 min read',
+    isPromoted: true,
     isFeatured: true,
     isTrending: true,
   },
@@ -158,6 +285,7 @@ export const articles: Article[] = [
     author: 'The Fista Desk',
     publishedAt: 'Oct 30, 2026',
     readTime: '3 min read',
+    isPromoted: true,
     isFeatured: true,
     isTrending: true,
   },
@@ -188,6 +316,7 @@ export const articles: Article[] = [
     author: 'The Fista Desk',
     publishedAt: 'Oct 23, 2026',
     readTime: '4 min read',
+    isPromoted: true,
     isFeatured: true,
     isTrending: true,
   },
@@ -687,114 +816,6 @@ export const articles: Article[] = [
   },
 ];
 
-export const liveMatches: LiveMatch[] = [
-  {
-    id: '1',
-    sport: 'Cricket',
-    tournament: 'Asia Cup 2026 — Final',
-    venue: 'Dubai International Stadium',
-    team1: {
-      name: 'India',
-      shortName: 'IND',
-      flag: '🇮🇳',
-      score: '182/6',
-      overs: '(19.4 ov)',
-    },
-    team2: {
-      name: 'Pakistan',
-      shortName: 'PAK',
-      flag: '🇵🇰',
-      score: '181/7',
-      overs: '(20 ov)',
-    },
-    status: 'completed',
-  },
-  {
-    id: '2',
-    sport: 'Cricket',
-    tournament: "Women's ODI Series — India",
-    venue: 'M. Chinnaswamy Stadium, Bengaluru',
-    team1: {
-      name: 'India Women',
-      shortName: 'IND-W',
-      flag: '🇮🇳',
-      score: '289/4',
-      overs: '(50 ov)',
-    },
-    team2: {
-      name: 'Australia Women',
-      shortName: 'AUS-W',
-      flag: '🇦🇺',
-      score: '246/9',
-      overs: '(50 ov)',
-    },
-    status: 'completed',
-  },
-  {
-    id: '3',
-    sport: 'Cricket',
-    tournament: 'Duleep Trophy 2026 — Semi-Final',
-    venue: 'M. A. Chidambaram Stadium, Chennai',
-    team1: {
-      name: 'South Zone',
-      shortName: 'SZ',
-      flag: '🏏',
-      score: '312/6',
-      overs: '(Day 2)',
-    },
-    team2: {
-      name: 'West Zone',
-      shortName: 'WZ',
-      flag: '🏏',
-      score: '—',
-      overs: '',
-    },
-    status: 'live',
-  },
-  {
-    id: '4',
-    sport: 'Cricket',
-    tournament: 'India tour of Australia 2026 — 1st T20I',
-    venue: 'MCG, Melbourne',
-    team1: {
-      name: 'Australia',
-      shortName: 'AUS',
-      flag: '🇦🇺',
-      score: '—',
-      overs: '',
-    },
-    team2: {
-      name: 'India',
-      shortName: 'IND',
-      flag: '🇮🇳',
-      score: '—',
-      overs: '',
-    },
-    status: 'upcoming',
-  },
-  {
-    id: '5',
-    sport: 'Cricket',
-    tournament: 'Ranji Trophy 2026-27 — Round 1',
-    venue: 'Arun Jaitley Stadium, Delhi',
-    team1: {
-      name: 'Delhi',
-      shortName: 'DEL',
-      flag: '🏏',
-      score: '—',
-      overs: '',
-    },
-    team2: {
-      name: 'Mumbai',
-      shortName: 'MUM',
-      flag: '🏏',
-      score: '—',
-      overs: '',
-    },
-    status: 'upcoming',
-  },
-];
-
 export const getCategoryColor = (category: string): string => {
   const categoryInfo = categories.find(c => c.id === category);
   return categoryInfo?.color || '#B45309';
@@ -802,14 +823,6 @@ export const getCategoryColor = (category: string): string => {
 
 export const getArticlesByCategory = (category: string): Article[] => {
   return articles.filter(article => article.category === category);
-};
-
-export const getTrendingArticles = (): Article[] => {
-  return articles.filter(article => article.isTrending);
-};
-
-export const getFeaturedArticles = (): Article[] => {
-  return articles.filter(article => article.isFeatured);
 };
 
 // Sections that currently have published articles, in navigation order.
@@ -821,9 +834,32 @@ export const getCategory = (id: string): CategoryInfo | undefined => {
   return categories.find(c => c.id === id);
 };
 
-// Newest first by publish date; ties keep their order in the articles array.
+const publishedMs = (a: Article) => Date.parse(toISODate(a.publishedAt, a.publishedTime));
+
+// Newest first by publish date and time; ties keep their order in the articles array.
 export const getLatestArticles = (): Article[] => {
-  return [...articles].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  return [...articles].sort((a, b) => publishedMs(b) - publishedMs(a));
+};
+
+// Editorial news only, newest first. PR / partner pieces (isPromoted) never
+// fill the homepage lead package, ticker, Top Stories or Most Read slots;
+// they still appear in their own sections.
+export const getNewsArticles = (): Article[] => {
+  return getLatestArticles().filter(a => !a.isPromoted);
+};
+
+export const getTrendingArticles = (): Article[] => {
+  return getNewsArticles().filter(a => a.isTrending);
+};
+
+export const getFeaturedArticles = (): Article[] => {
+  return getNewsArticles().filter(a => a.isFeatured);
+};
+
+// Headlines for the scrolling ticker: developing stories first, then the latest news.
+export const getTickerArticles = (limit = 8): Article[] => {
+  const news = getNewsArticles();
+  return [...news.filter(a => a.isBreaking), ...news.filter(a => !a.isBreaking)].slice(0, limit);
 };
 
 export const searchArticles = (query: string): Article[] => {

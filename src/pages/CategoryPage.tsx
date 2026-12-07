@@ -4,6 +4,7 @@ import { Kicker, StoryMeta, StoryImage, SectionHead, StandardStory, RankedList, 
 import Seo from '../seo/Seo';
 import { buildCategorySeo } from '../seo/builders';
 import NotFoundPage from './NotFoundPage';
+import { articlePath, categoryPath } from '../lib/paths';
 
 export default function CategoryPage() {
     const { categorySlug } = useParams<{ categorySlug: string }>();
@@ -43,7 +44,7 @@ export default function CategoryPage() {
                         <div className="flex items-center gap-4 text-[15px]">
                             <span className="text-neutral-400 italic">Also in {category.desk}:</span>
                             {deskSiblings.map(c => (
-                                <NavLink key={c.slug} to={`/category/${c.slug}`} className="font-bold hover:text-primary">{c.name}</NavLink>
+                                <NavLink key={c.slug} to={categoryPath(c.slug)} className="font-bold hover:text-primary">{c.name}</NavLink>
                             ))}
                         </div>
                     )}
@@ -54,7 +55,7 @@ export default function CategoryPage() {
             {lead && (
                 <section className="container-page mt-8" aria-label={`Top ${category.name} stories`}>
                     <div className={`grid gap-8 ${secondary.length ? 'lg:grid-cols-12' : ''}`}>
-                        <Link to={`/article/${lead.id}`} className={`story-link group grid gap-5 md:grid-cols-5 items-start ${secondary.length ? 'lg:col-span-8' : ''}`}>
+                        <Link to={articlePath(lead.id)} className={`story-link group grid gap-5 md:grid-cols-5 items-start ${secondary.length ? 'lg:col-span-8' : ''}`}>
                             <StoryImage article={lead} priority sizes="(min-width: 1024px) 480px, (min-width: 768px) 60vw, 100vw" className="md:col-span-3 aspect-[3/2]" />
                             <div className="md:col-span-2">
                                 <Kicker article={lead} />
@@ -85,7 +86,7 @@ export default function CategoryPage() {
                             <ul className="divide-y divide-neutral-200 -mt-1">
                                 {stream.map(a => (
                                     <li key={a.id} className="py-5 first:pt-0">
-                                        <Link to={`/article/${a.id}`} className="story-link group grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_auto] gap-4 sm:gap-6 items-start">
+                                        <Link to={articlePath(a.id)} className="story-link group grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_auto] gap-4 sm:gap-6 items-start">
                                             <span className="hidden sm:block meta not-italic text-[13px] pt-0.5">{a.publishedAt}</span>
                                             <div className="min-w-0">
                                                 <h3 className="headline-md transition-colors">{a.title}</h3>
@@ -106,7 +107,7 @@ export default function CategoryPage() {
                             <SectionHead title="Explore other sections" as="h3" />
                             <div className="flex flex-wrap gap-2 -mt-1">
                                 {sections.filter(c => c.id !== category.id).map(c => (
-                                    <Link key={c.slug} to={`/category/${c.slug}`} className="px-3.5 py-1.5 text-[15px] border border-neutral-300 hover:border-secondary hover:bg-secondary hover:text-white transition-colors">
+                                    <Link key={c.slug} to={categoryPath(c.slug)} className="px-3.5 py-1.5 text-[15px] border border-neutral-300 hover:border-secondary hover:bg-secondary hover:text-white transition-colors">
                                         {c.name}
                                     </Link>
                                 ))}

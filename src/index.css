@@ -159,6 +159,24 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* Scrolling headline ticker. The track holds the list twice and slides by
+     half its width, so the loop is seamless. Pauses on hover and focus. */
+  .ticker {
+    @apply overflow-hidden;
+    mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+  }
+  .ticker-track {
+    @apply flex w-max;
+    animation: ticker var(--ticker-duration, 60s) linear infinite;
+  }
+  .ticker:hover .ticker-track,
+  .ticker:focus-within .ticker-track {
+    animation-play-state: paused;
+  }
+  @keyframes ticker {
+    to { transform: translateX(-50%); }
+  }
+
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -192,5 +210,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .breaking-pulse, .fade-in { animation: none; }
+  .breaking-pulse, .fade-in, .ticker-track { animation: none; }
+  .ticker { @apply overflow-x-auto; }
 }

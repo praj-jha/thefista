@@ -1,10 +1,40 @@
-import { jsxs, Fragment, jsx } from "react/jsx-runtime";
-import { useState, useCallback, useEffect, useRef, createContext, useContext, StrictMode } from "react";
+import { jsx, jsxs, Fragment } from "react/jsx-runtime";
+import { useState, useCallback, useSyncExternalStore, useEffect, useRef, createContext, useContext, Fragment as Fragment$1, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
-import { useLocation, Link, NavLink, useParams, Routes, Route } from "react-router-dom";
-import { Menu, Search, X, ChevronRight, Facebook, Twitter, Instagram, Youtube, ArrowRight, ArrowLeft, MessageCircle, Linkedin, Mail, Check, Link2 } from "lucide-react";
+import { Link, useLocation, NavLink, useParams, Routes, Route } from "react-router-dom";
+import { ChevronRight, Menu, Search, X, Facebook, Twitter, Instagram, Youtube, ArrowRight, ArrowLeft, MessageCircle, Linkedin, Mail, Check, Link2 } from "lucide-react";
+const SITE = {
+  name: "The Fista",
+  // Trailing-slash-free base. All canonical URLs are built from this.
+  url: "https://thefista.in",
+  locale: "en_IN",
+  language: "en",
+  twitter: "@thefista",
+  // Square "Fi" mark — Google shows schema logos and favicons in square/round slots.
+  logo: "https://thefista.in/icon-512.png",
+  logoSize: 512,
+  // 1200x630 full-wordmark card for link previews when a page has no image.
+  defaultImage: "https://thefista.in/og-default.png",
+  description: "The Fista is India's trusted news platform — credible, in-depth coverage of cricket, politics, business, health, Bollywood, education and technology."
+};
+function absoluteUrl(path = "/") {
+  if (path.startsWith("http")) return path;
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  return `${SITE.url}${clean.endsWith("/") ? clean : `${clean}/`}`;
+}
+function absoluteImage(src) {
+  if (!src) return SITE.defaultImage;
+  if (src.startsWith("http")) return src;
+  return `${SITE.url}${src.startsWith("/") ? src : `/${src}`}`;
+}
+function toISODate(display, time = "09:00") {
+  const parsed = /* @__PURE__ */ new Date(`${display} ${time}:00 GMT+0530`);
+  if (isNaN(parsed.getTime())) return (/* @__PURE__ */ new Date()).toISOString();
+  return parsed.toISOString();
+}
 const categories = [
+  { id: "india", name: "India", slug: "india", color: "#C8361B", desk: "News", description: "Breaking news and reporting from across the states." },
   { id: "politics", name: "Politics", slug: "politics", color: "#1D4ED8", desk: "News", description: "Parliament, elections, policy and the people who shape them." },
   { id: "world", name: "World", slug: "world", color: "#0F766E", desk: "World", description: "Geopolitics, diplomacy, conflict and global affairs." },
   { id: "business", name: "Business", slug: "business", color: "#B45309", desk: "Business", description: "Markets, economy, trade and corporate India." },
@@ -17,6 +47,124 @@ const categories = [
   { id: "bollywood", name: "Bollywood", slug: "bollywood", color: "#9333EA", desk: "Culture", description: "Film, streaming, music and the people behind them." }
 ];
 const articles = [
+  // Odisha spurious liquor tragedy (Lead — Dec 7, 2026)
+  {
+    id: "odisha-balasore-spurious-liquor-deaths",
+    title: "Odisha Hooch Tragedy: Balasore Death Toll Rises to 41 as Crime Branch Traces Liquor to Mayurbhanj",
+    excerpt: "Police say 41 people have died and 146 remain in hospital after drinking suspected methanol-laced country liquor in Balasore. The official state count is 35.",
+    content: `<p><strong>Bhubaneswar:</strong> The number of people killed after drinking suspected spurious country liquor in Odisha’s Balasore district has risen to 41, according to police figures reported on Sunday, making it one of the deadliest illicit-liquor incidents in the state in recent years. Of the dead, 36 were from Balasore and five from neighbouring Bhadrak district.</p>
+<p>The state government’s official toll stood at 35. Officials have attributed the gap to the criteria used to record a death as linked to the liquor, and both figures may change as patients continue to be treated.</p>
+<p>Around 350 people have been admitted to hospitals since residents of the Simulia area began falling ill after drinking locally sold country liquor on the night of December 2. As of Sunday, 146 were still under treatment. The first reports on December 4 put the toll at 15; it has climbed steadily since.</p>
+<h2>What investigators have found so far</h2>
+<p>The Odisha Crime Branch has taken over the investigation. Crime Branch Inspector General Sarthak Sarangi said the liquor had been brought from Mayurbhanj district and distributed in Balasore, and three teams have been formed to trace the source and the distribution network.</p>
+<p>Doctors treating patients suspect methanol contamination. Samples of the liquor have been sent for forensic examination and laboratory confirmation is awaited. Investigators are also examining whether anything else consumed by the victims contributed.</p>
+<h2>Government response</h2>
+<ul>
+  <li><strong>Deadline for the probe:</strong> Chief Minister Mohan Charan Majhi has directed the Crime Branch to complete its investigation within two months so the case can be tried in a fast-track court.</li>
+  <li><strong>Judicial inquiry:</strong> A separate judicial inquiry has been ordered into the incident.</li>
+  <li><strong>Suspensions:</strong> Seven excise officials have been suspended, including a deputy excise superintendent whose husband, a liquor trader, is reported to be absconding.</li>
+  <li><strong>Crackdown:</strong> The state says a four-day statewide drive against illicit liquor has led to 581 arrests in 1,130 cases.</li>
+</ul>
+<h2>Opposition demands</h2>
+<p>The opposition Biju Janata Dal has demanded compensation of ₹25 lakh for the family of each person who died and called for the resignation of the state’s Excise Minister. No compensation amount had been announced by the government at the time of publication.</p>
+<h2>What is methanol poisoning?</h2>
+<p>Methanol is an industrial alcohol that is sometimes used to adulterate cheap liquor. The body breaks it down into formic acid, which attacks the optic nerve and disrupts the body’s chemistry. Symptoms can be delayed by 12 to 24 hours and include headache, vomiting, abdominal pain, blurred vision or blindness and difficulty breathing. Treatment is time-critical: anyone who has drunk suspect liquor and develops these symptoms should go to a hospital immediately, even if they initially felt well.</p>
+<p><em>This is a developing story. The Fista will update the figures as officials release them.</em></p>`,
+    category: "india",
+    imageUrl: "/images/articles/odisha-balasore-spurious-liquor-deaths.jpg",
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: "Entrance to the office of the Sub-Divisional Police Officer in Balasore, Odisha",
+    imageCredit: "ᱤᱧ ᱢᱟᱛᱟᱞ / Wikimedia Commons",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:District_Police_Office_entrance,_Balasore,_Odisha_(29933).jpg",
+    imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    author: "The Fista Desk",
+    publishedAt: "Dec 7, 2026",
+    publishedTime: "14:12",
+    readTime: "4 min read",
+    isFeatured: true,
+    isTrending: true,
+    isBreaking: true,
+    highlights: [
+      "Police put the toll at 41 (36 in Balasore, five in Bhadrak); the state’s official count is 35.",
+      "146 people remain in hospital out of around 350 admitted since the night of December 2.",
+      "The Crime Branch says the liquor came from Mayurbhanj district; doctors suspect methanol.",
+      "Seven excise officials suspended, a judicial inquiry ordered and a two-month deadline set for the probe."
+    ],
+    stats: [
+      { value: "41", label: "deaths reported by police in the Balasore hooch tragedy" },
+      { value: "146", label: "people still in hospital in Odisha" }
+    ],
+    timeline: [
+      { date: "Dec 2", text: "Residents of the Simulia area fall ill after drinking locally sold country liquor" },
+      { date: "Dec 4", text: "First reports put the death toll at 15" },
+      { date: "Dec 5", text: "Toll climbs to 37 as five more patients die in hospital" },
+      { date: "Dec 6", text: "Police put the toll at 41; 146 still under treatment" }
+    ],
+    tags: ["Odisha hooch tragedy", "Balasore spurious liquor", "methanol poisoning", "Odisha Crime Branch", "Mohan Charan Majhi"],
+    sources: [
+      { name: "The Star (Reuters)", url: "https://www.thestar.com.my/news/world/2026/12/04/at-least-15-dead-in-india039s-odisha-from-suspected-fake-liquor" },
+      { name: "The Daily Pioneer", url: "https://dailypioneer.com/india/odisha-spurious-liquor-death-toll-rises-37-balasore" },
+      { name: "The Logical Indian", url: "https://thelogicalindian.com/odisha-hooch-liquor-tragedy-136363/" },
+      { name: "News Today", url: "https://newstodaynet.com/2026/12/07/odisha-liquor-deaths-rise-to-41-hundreds-hospitalised/" }
+    ]
+  },
+  // RBI December policy (Dec 7, 2026)
+  {
+    id: "rbi-hikes-repo-rate-50-bps-december-2026",
+    title: "RBI Hikes Repo Rate by 50 bps to 6%: What the Biggest Increase Since 2022 Means for Your EMI",
+    excerpt: "With retail inflation above the 6% ceiling for the first time in two years, the RBI delivered a sharper-than-expected hike. What it means for borrowers and savers.",
+    content: `<p><strong>Mumbai:</strong> The Reserve Bank of India raised its benchmark repo rate by 50 basis points to 6% on Friday, December 4, its largest single increase since September 2022 and double the 25 basis points most economists had expected.</p>
+<p>The move takes the repo rate up from 5.50% and follows a 25-basis-point hike in October that began the current tightening cycle, bringing the cumulative increase to 75 basis points. The Monetary Policy Committee (MPC), headed by Governor Sanjay Malhotra, kept its stance of calibrated tightening.</p>
+<h2>Why the RBI moved so sharply</h2>
+<p>Governor Malhotra said headline retail (CPI) inflation rose to 6.1% in October, breaching the upper end of the RBI’s 2–6% tolerance band for the first time in two years. The central bank now projects inflation at 5.3% for 2026-27, up from its October estimate, with the third quarter at 6.3% and the fourth quarter at 6.1%.</p>
+<p>Malhotra said the size and duration of any further increases would depend on incoming data, signalling that the committee has not committed to another move of the same scale.</p>
+<h2>Growth forecast raised</h2>
+<p>Despite tightening policy, the RBI raised its GDP growth forecast for 2026-27 to 7.5% from 7.1%. The Governor said the hike was not expected to have a significant impact on growth.</p>
+<h2>The key rates after the decision</h2>
+<ul>
+  <li><strong>Repo rate:</strong> 6.00% (up from 5.50%)</li>
+  <li><strong>Standing Deposit Facility (SDF):</strong> 5.75%</li>
+  <li><strong>Marginal Standing Facility (MSF) and Bank Rate:</strong> 6.25%</li>
+</ul>
+<h2>What it means for your home loan EMI</h2>
+<p>Most new floating-rate home loans in India are linked to an external benchmark, usually the repo rate, so a hike is generally passed on when the loan next resets. How soon that happens depends on your lender and the reset terms in your loan agreement.</p>
+<p>As an illustration, on a ₹50 lakh loan over 20 years, a rise in the interest rate from 8.5% to 9% would lift the monthly EMI from about ₹43,391 to ₹44,986 — roughly ₹1,595 more each month. On a ₹30 lakh loan with the same tenure, the increase is about ₹957 a month. Many banks extend the tenure rather than raise the EMI unless the borrower asks otherwise, which keeps the monthly payment flat but increases total interest paid.</p>
+<h2>What it means for savers</h2>
+<p>Rising policy rates usually feed through to higher fixed-deposit rates over the following weeks, although banks do not move in lockstep. Savers looking to lock in deposits may find better rates as lenders compete for funds.</p>
+<p><em>Figures are taken from the RBI’s December 4 policy announcement as reported by the outlets listed below. The EMI examples are illustrative and use standard loan arithmetic; check your lender’s terms for your actual rate.</em></p>`,
+    category: "business",
+    imageUrl: "/images/articles/rbi-hikes-repo-rate-50-bps-december-2026.jpg",
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: "The gates of the Reserve Bank of India’s central office in Mumbai, with the RBI emblem above the entrance",
+    imageCredit: "Pinakpani / Wikimedia Commons",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Tower_and_building_of_Reserve_Bank_of_India,_Mumbai_04.jpg",
+    imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    author: "The Fista Business Desk",
+    publishedAt: "Dec 7, 2026",
+    publishedTime: "14:12",
+    readTime: "4 min read",
+    isFeatured: true,
+    isTrending: true,
+    highlights: [
+      "Repo rate raised 50 basis points to 6% — the biggest single hike since September 2022.",
+      "Retail inflation hit 6.1% in October, above the RBI’s 6% upper limit for the first time in two years.",
+      "Growth forecast for 2026-27 raised to 7.5%; inflation forecast raised to 5.3%.",
+      "Floating-rate EMIs rise at the next reset — about ₹1,595 a month more on a ₹50 lakh, 20-year loan."
+    ],
+    stats: [
+      { value: "6.00%", label: "RBI repo rate after a 50 bps hike" },
+      { value: "6.1%", label: "October retail inflation, above the RBI’s 6% ceiling" }
+    ],
+    tags: ["RBI repo rate hike", "RBI monetary policy December 2026", "home loan EMI", "Sanjay Malhotra", "inflation"],
+    sources: [
+      { name: "Business Standard", url: "https://www.business-standard.com/finance/news/rbi-mpc-december-2026-repo-rate-hike-inflation-gdp-growth-126120400246_1.html" },
+      { name: "Business Standard", url: "https://www.business-standard.com/economy/news/rbi-mpc-raises-fy27-inflation-forecast-to-5-3-projects-gdp-growth-at-7-5-126120400215_1.html" },
+      { name: "The Statesman", url: "https://www.thestatesman.com/business/rbi-monetary-policy-december-2026-repo-rate-raised-by-50-bps-to-6-gdp-forecast-upgraded-1503670520.html" },
+      { name: "Upstox", url: "https://upstox.com/news/market-news/economy/rbi-mpc-meeting-live-updates-governor-sanjay-malhotra-speech-address-highlights-repo-rate-december-4-2026/liveblog-204453/" }
+    ]
+  },
   // 0 — Puneet Superstar episode (Dec 3, 2026)
   {
     id: "puneet-superstar-saurabh-nigam-show",
@@ -39,6 +187,7 @@ const articles = [
     publishedAt: "Dec 3, 2026",
     publishedTime: "13:50",
     readTime: "3 min read",
+    isPromoted: true,
     isFeatured: true,
     isTrending: true
   },
@@ -66,6 +215,7 @@ const articles = [
     publishedAt: "Nov 18, 2026",
     publishedTime: "11:12",
     readTime: "4 min read",
+    isPromoted: true,
     isFeatured: true,
     isTrending: true
   },
@@ -119,6 +269,7 @@ const articles = [
     publishedAt: "Nov 5, 2026",
     publishedTime: "22:00",
     readTime: "5 min read",
+    isPromoted: true,
     isFeatured: true,
     isTrending: true
   },
@@ -152,6 +303,7 @@ const articles = [
     author: "The Fista Desk",
     publishedAt: "Oct 30, 2026",
     readTime: "3 min read",
+    isPromoted: true,
     isFeatured: true,
     isTrending: true
   },
@@ -180,6 +332,7 @@ const articles = [
     author: "The Fista Desk",
     publishedAt: "Oct 23, 2026",
     readTime: "4 min read",
+    isPromoted: true,
     isFeatured: true,
     isTrending: true
   },
@@ -646,127 +799,28 @@ const articles = [
     readTime: "3 min read"
   }
 ];
-const liveMatches = [
-  {
-    id: "1",
-    sport: "Cricket",
-    tournament: "Asia Cup 2026 — Final",
-    venue: "Dubai International Stadium",
-    team1: {
-      name: "India",
-      shortName: "IND",
-      flag: "🇮🇳",
-      score: "182/6",
-      overs: "(19.4 ov)"
-    },
-    team2: {
-      name: "Pakistan",
-      shortName: "PAK",
-      flag: "🇵🇰",
-      score: "181/7",
-      overs: "(20 ov)"
-    },
-    status: "completed"
-  },
-  {
-    id: "2",
-    sport: "Cricket",
-    tournament: "Women's ODI Series — India",
-    venue: "M. Chinnaswamy Stadium, Bengaluru",
-    team1: {
-      name: "India Women",
-      shortName: "IND-W",
-      flag: "🇮🇳",
-      score: "289/4",
-      overs: "(50 ov)"
-    },
-    team2: {
-      name: "Australia Women",
-      shortName: "AUS-W",
-      flag: "🇦🇺",
-      score: "246/9",
-      overs: "(50 ov)"
-    },
-    status: "completed"
-  },
-  {
-    id: "3",
-    sport: "Cricket",
-    tournament: "Duleep Trophy 2026 — Semi-Final",
-    venue: "M. A. Chidambaram Stadium, Chennai",
-    team1: {
-      name: "South Zone",
-      shortName: "SZ",
-      flag: "🏏",
-      score: "312/6",
-      overs: "(Day 2)"
-    },
-    team2: {
-      name: "West Zone",
-      shortName: "WZ",
-      flag: "🏏",
-      score: "—",
-      overs: ""
-    },
-    status: "live"
-  },
-  {
-    id: "4",
-    sport: "Cricket",
-    tournament: "India tour of Australia 2026 — 1st T20I",
-    venue: "MCG, Melbourne",
-    team1: {
-      name: "Australia",
-      shortName: "AUS",
-      flag: "🇦🇺",
-      score: "—",
-      overs: ""
-    },
-    team2: {
-      name: "India",
-      shortName: "IND",
-      flag: "🇮🇳",
-      score: "—",
-      overs: ""
-    },
-    status: "upcoming"
-  },
-  {
-    id: "5",
-    sport: "Cricket",
-    tournament: "Ranji Trophy 2026-27 — Round 1",
-    venue: "Arun Jaitley Stadium, Delhi",
-    team1: {
-      name: "Delhi",
-      shortName: "DEL",
-      flag: "🏏",
-      score: "—",
-      overs: ""
-    },
-    team2: {
-      name: "Mumbai",
-      shortName: "MUM",
-      flag: "🏏",
-      score: "—",
-      overs: ""
-    },
-    status: "upcoming"
-  }
-];
-const getTrendingArticles = () => {
-  return articles.filter((article) => article.isTrending);
-};
-const getFeaturedArticles = () => {
-  return articles.filter((article) => article.isFeatured);
-};
 const getActiveCategories = () => {
   return categories.filter((c) => articles.some((a) => a.category === c.id));
 };
 const getCategory = (id) => {
   return categories.find((c) => c.id === id);
 };
+const publishedMs = (a) => Date.parse(toISODate(a.publishedAt, a.publishedTime));
 const getLatestArticles = () => {
-  return [...articles].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  return [...articles].sort((a, b) => publishedMs(b) - publishedMs(a));
+};
+const getNewsArticles = () => {
+  return getLatestArticles().filter((a) => !a.isPromoted);
+};
+const getTrendingArticles = () => {
+  return getNewsArticles().filter((a) => a.isTrending);
+};
+const getFeaturedArticles = () => {
+  return getNewsArticles().filter((a) => a.isFeatured);
+};
+const getTickerArticles = (limit = 8) => {
+  const news = getNewsArticles();
+  return [...news.filter((a) => a.isBreaking), ...news.filter((a) => !a.isBreaking)].slice(0, limit);
 };
 const searchArticles = (query) => {
   const q = query.trim().toLowerCase();
@@ -775,14 +829,220 @@ const searchArticles = (query) => {
     (a) => `${a.title} ${a.excerpt} ${a.category} ${a.author}`.toLowerCase().includes(q)
   );
 };
-const breakingHeadlines = [
-  "India Clinch Asia Cup 2026 Title with Nerveless Chase in the Dubai Final",
-  "GST 2.0 Goes Live: Simplified Two-Slab Structure Takes Effect Nationwide",
-  "ISRO Confirms Gaganyaan Crewed Flight Window After Successful Systems Review",
-  "RBI Holds Repo Rate and Lifts Growth Outlook as Inflation Stays Benign",
-  "India–EU Free Trade Agreement Clears Ratification, Set to Boost Exports",
-  "India Expands National AI Compute Grid, Opens Access for Startups"
-];
+const LOCAL_IMAGE = /^(\/images\/articles\/.+)\.jpg$/;
+function imageVariant(article, variant) {
+  const match = article.imageUrl.match(LOCAL_IMAGE);
+  return match ? `${match[1]}-${variant}.jpg` : void 0;
+}
+function imageSrcSet(article) {
+  const small = imageVariant(article, "800");
+  if (!small || !article.imageWidth) return void 0;
+  return `${small} 800w, ${article.imageUrl} ${article.imageWidth}w`;
+}
+const articlePath = (id) => `/article/${id}/`;
+const categoryPath = (slug) => `/category/${slug}/`;
+function Kicker({ article, className = "" }) {
+  return /* @__PURE__ */ jsxs("span", { className: `kicker ${className}`, children: [
+    article.isBreaking && /* @__PURE__ */ jsxs("span", { className: "live-badge mr-2 align-[1px]", children: [
+      /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white breaking-pulse" }),
+      " Developing"
+    ] }),
+    getCategory(article.category)?.name ?? article.category
+  ] });
+}
+function NewsTicker({ articles: articles2 }) {
+  if (!articles2.length) return null;
+  const hasBreaking = articles2.some((a) => a.isBreaking);
+  const items = (hidden) => articles2.map((a) => /* @__PURE__ */ jsxs("li", { className: "flex items-center shrink-0", children: [
+    /* @__PURE__ */ jsxs(Link, { to: articlePath(a.id), tabIndex: hidden ? -1 : void 0, className: "group flex items-baseline gap-2 px-5 py-2 text-[14px] text-white/90 hover:text-white", children: [
+      /* @__PURE__ */ jsx("span", { className: "text-[11px] font-bold uppercase tracking-[0.1em] text-[#F0907B]", children: getCategory(a.category)?.name ?? a.category }),
+      /* @__PURE__ */ jsx("span", { className: "group-hover:underline underline-offset-2", children: a.title })
+    ] }),
+    /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 bg-primary shrink-0", "aria-hidden": "true" })
+  ] }, a.id));
+  return /* @__PURE__ */ jsx("div", { className: "bg-secondary text-white", children: /* @__PURE__ */ jsxs("div", { className: "container-page flex items-stretch", children: [
+    /* @__PURE__ */ jsxs("span", { className: "live-badge shrink-0 self-center py-1 -ml-1 sm:ml-0", children: [
+      /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white breaking-pulse" }),
+      " ",
+      hasBreaking ? "Breaking" : "Latest"
+    ] }),
+    /* @__PURE__ */ jsx("div", { className: "ticker flex-1 min-w-0", style: { "--ticker-duration": `${articles2.length * 11}s` }, children: /* @__PURE__ */ jsxs("div", { className: "ticker-track", children: [
+      /* @__PURE__ */ jsx("ul", { className: "flex", "aria-label": "Latest headlines", children: items(false) }),
+      /* @__PURE__ */ jsx("ul", { className: "flex", "aria-hidden": "true", children: items(true) })
+    ] }) })
+  ] }) });
+}
+function StoryMeta({ article, author = true, readTime = false, className = "" }) {
+  return /* @__PURE__ */ jsxs("p", { className: `meta ${className}`, children: [
+    author && /* @__PURE__ */ jsxs(Fragment, { children: [
+      /* @__PURE__ */ jsx("span", { className: "not-italic font-bold text-neutral-700", children: article.author }),
+      /* @__PURE__ */ jsx("span", { className: "mx-1.5", children: "·" })
+    ] }),
+    /* @__PURE__ */ jsx("time", { dateTime: toISODate(article.publishedAt, article.publishedTime), children: article.publishedAt }),
+    readTime && /* @__PURE__ */ jsxs(Fragment, { children: [
+      /* @__PURE__ */ jsx("span", { className: "mx-1.5", children: "·" }),
+      article.readTime
+    ] })
+  ] });
+}
+function StoryImage({ article, className = "aspect-[3/2]", priority = false, eager = false, sizes = "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" }) {
+  const srcSet = imageSrcSet(article);
+  return /* @__PURE__ */ jsx("div", { className: `overflow-hidden bg-neutral-100 ${className}`, children: /* @__PURE__ */ jsx(
+    "img",
+    {
+      src: article.imageUrl,
+      srcSet,
+      sizes: srcSet ? sizes : void 0,
+      alt: article.imageAlt || article.title,
+      width: article.imageWidth,
+      height: article.imageHeight,
+      loading: priority || eager ? "eager" : "lazy",
+      decoding: priority ? "sync" : "async",
+      fetchPriority: priority ? "high" : void 0,
+      className: "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+    }
+  ) });
+}
+function SectionHead({ title, to, as: Tag = "h2" }) {
+  return /* @__PURE__ */ jsxs("div", { className: "section-head", children: [
+    /* @__PURE__ */ jsx(Tag, { className: "section-head-title", children: to ? /* @__PURE__ */ jsx(Link, { to, className: "hover:text-primary transition-colors", children: title }) : title }),
+    to && /* @__PURE__ */ jsxs(Link, { to, className: "text-[13px] font-bold text-neutral-600 hover:text-primary inline-flex items-center gap-0.5 shrink-0", children: [
+      "More ",
+      /* @__PURE__ */ jsx(ChevronRight, { className: "w-3.5 h-3.5" })
+    ] })
+  ] });
+}
+function StandardStory({ article, size = "md", excerpt = false, image = true, priority = false, eager = false }) {
+  return /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), className: "story-link group block", children: [
+    image && /* @__PURE__ */ jsx(StoryImage, { article, priority, eager, className: "aspect-[3/2] mb-3" }),
+    /* @__PURE__ */ jsx(Kicker, { article }),
+    /* @__PURE__ */ jsx("h3", { className: `headline-${size} mt-2 transition-colors`, children: article.title }),
+    excerpt && /* @__PURE__ */ jsx("p", { className: "standfirst mt-2 line-clamp-3", children: article.excerpt }),
+    /* @__PURE__ */ jsx(StoryMeta, { article, className: "mt-2" })
+  ] });
+}
+function CompactStory({ article, image = true }) {
+  return /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), className: "story-link group flex gap-4 items-start", children: [
+    /* @__PURE__ */ jsxs("div", { className: "flex-1 min-w-0", children: [
+      /* @__PURE__ */ jsx(Kicker, { article }),
+      /* @__PURE__ */ jsx("h3", { className: "headline-sm mt-1.5 transition-colors", children: article.title }),
+      /* @__PURE__ */ jsx(StoryMeta, { article, author: false, className: "mt-1.5" })
+    ] }),
+    image && /* @__PURE__ */ jsx(StoryImage, { article, sizes: "112px", className: "w-24 sm:w-28 aspect-[3/2] shrink-0" })
+  ] });
+}
+function RankedList({ articles: articles2 }) {
+  return /* @__PURE__ */ jsx("ol", { className: "divide-y divide-neutral-200", children: articles2.map((article, idx) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), className: "story-link group flex gap-4 py-3.5", children: [
+    /* @__PURE__ */ jsx("span", { className: "text-[2rem] leading-[0.9] font-bold text-primary w-7 shrink-0 tabular-nums", children: idx + 1 }),
+    /* @__PURE__ */ jsxs("div", { className: "min-w-0", children: [
+      /* @__PURE__ */ jsx("h3", { className: "headline-sm transition-colors", children: article.title }),
+      /* @__PURE__ */ jsx(StoryMeta, { article, author: false, className: "mt-1" })
+    ] })
+  ] }) }, article.id)) });
+}
+function NewsletterBox({ title = "The Morning Briefing", blurb = "The day’s essential stories and analysis, in your inbox before breakfast." }) {
+  return /* @__PURE__ */ jsxs("div", { className: "bg-paper border-t-[3px] border-secondary p-5", children: [
+    /* @__PURE__ */ jsx("p", { className: "kicker", children: "Newsletter" }),
+    /* @__PURE__ */ jsx("h3", { className: "text-[1.35rem] font-bold leading-tight mt-2", children: title }),
+    /* @__PURE__ */ jsx("p", { className: "text-[15px] text-neutral-600 leading-snug mt-1.5 mb-4", children: blurb }),
+    /* @__PURE__ */ jsxs("form", { onSubmit: (e) => e.preventDefault(), className: "flex flex-col gap-2", children: [
+      /* @__PURE__ */ jsx(
+        "input",
+        {
+          type: "email",
+          required: true,
+          "aria-label": "Email address",
+          placeholder: "Your email address",
+          className: "w-full px-3 py-2.5 bg-white border border-neutral-300 text-[15px] placeholder-neutral-400 focus:outline-none focus:border-secondary"
+        }
+      ),
+      /* @__PURE__ */ jsx("button", { type: "submit", className: "btn-primary w-full", children: "Sign up" })
+    ] })
+  ] });
+}
+function KeyPoints({ points, className = "" }) {
+  return /* @__PURE__ */ jsxs("div", { className: `bg-paper border-t-[3px] border-primary p-4 sm:p-5 ${className}`, children: [
+    /* @__PURE__ */ jsx("p", { className: "kicker", children: "Key points" }),
+    /* @__PURE__ */ jsx("ul", { className: "mt-2.5 space-y-2", children: points.map((point) => /* @__PURE__ */ jsxs("li", { className: "flex gap-2.5 text-[15.5px] leading-snug text-neutral-800", children: [
+      /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 mt-[7px] bg-primary shrink-0", "aria-hidden": "true" }),
+      point
+    ] }, point)) })
+  ] });
+}
+function NumbersBand({ items }) {
+  return /* @__PURE__ */ jsx("section", { className: "bg-secondary text-white", "aria-label": "In numbers", children: /* @__PURE__ */ jsxs("div", { className: "container-page py-8 lg:py-10", children: [
+    /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-[3px] border-primary pt-2.5", children: [
+      /* @__PURE__ */ jsx("h2", { className: "text-[1.35rem] lg:text-[1.5rem] font-bold leading-none", children: "In Numbers" }),
+      /* @__PURE__ */ jsx("span", { className: "text-[13px] italic text-white/60", children: "The figures behind today’s news" })
+    ] }),
+    /* @__PURE__ */ jsx("ul", { className: `mt-6 grid grid-cols-2 gap-px bg-white/15 ${items.length > 2 ? "lg:grid-cols-4" : ""}`, children: items.map(({ article, value, label }) => /* @__PURE__ */ jsx("li", { className: "bg-secondary", children: /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), className: "group flex flex-col h-full p-4 sm:p-5", children: [
+      /* @__PURE__ */ jsx("span", { className: "text-[2.25rem] sm:text-[3rem] font-bold leading-none text-[#F0907B] tabular-nums", children: value }),
+      /* @__PURE__ */ jsx("span", { className: "mt-2 text-[14px] sm:text-[15px] leading-snug text-white/85", children: label }),
+      /* @__PURE__ */ jsxs("span", { className: "mt-auto pt-3 text-[11px] font-bold uppercase tracking-[0.1em] text-white/50 group-hover:text-white transition-colors", children: [
+        getCategory(article.category)?.name ?? article.category,
+        " · Read the story"
+      ] })
+    ] }) }, `${article.id}-${value}`)) })
+  ] }) });
+}
+function StoryTracker({ article }) {
+  return /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), className: "story-link group block border border-primary", children: [
+    /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-2 bg-primary text-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em]", children: [
+      /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white breaking-pulse" }),
+      " Tracking this story"
+    ] }),
+    /* @__PURE__ */ jsxs("span", { className: "block p-4", children: [
+      /* @__PURE__ */ jsx("span", { className: "headline-sm block transition-colors", children: article.title }),
+      /* @__PURE__ */ jsx("ol", { className: "mt-4 border-l border-neutral-200 ml-1", children: article.timeline?.map((step) => /* @__PURE__ */ jsxs("li", { className: "relative pl-4 pb-3 last:pb-0", children: [
+        /* @__PURE__ */ jsx("span", { className: "absolute -left-[4.5px] top-1.5 w-2 h-2 rounded-full bg-primary" }),
+        /* @__PURE__ */ jsx("span", { className: "block text-[11px] font-bold uppercase tracking-[0.1em] text-primary", children: step.date }),
+        /* @__PURE__ */ jsx("span", { className: "block text-[14.5px] leading-snug text-neutral-700 mt-0.5", children: step.text })
+      ] }, step.date)) }),
+      /* @__PURE__ */ jsxs("span", { className: "inline-flex items-center gap-1 mt-4 text-[14px] font-bold group-hover:text-primary", children: [
+        "Follow the latest ",
+        /* @__PURE__ */ jsx(ChevronRight, { className: "w-4 h-4" })
+      ] })
+    ] })
+  ] });
+}
+function StoryBanner({ article, variant }) {
+  const developing = variant === "developing";
+  return /* @__PURE__ */ jsxs(
+    Link,
+    {
+      to: articlePath(article.id),
+      className: `group grid sm:grid-cols-[1fr_minmax(0,15rem)] md:grid-cols-[1fr_minmax(0,20rem)] items-stretch ${developing ? "bg-primary text-white" : "story-link bg-paper border-t-[3px] border-secondary"}`,
+      children: [
+        /* @__PURE__ */ jsxs("span", { className: "block p-5 sm:p-6 lg:p-8 min-w-0", children: [
+          developing ? /* @__PURE__ */ jsxs("span", { className: "inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]", children: [
+            /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white breaking-pulse" }),
+            " Developing story · ",
+            getCategory(article.category)?.name
+          ] }) : /* @__PURE__ */ jsxs("span", { className: "kicker", children: [
+            "Explainer · ",
+            getCategory(article.category)?.name
+          ] }),
+          /* @__PURE__ */ jsx("span", { className: `block headline-lg mt-2.5 ${developing ? "text-white group-hover:underline decoration-2 underline-offset-4" : "transition-colors"}`, children: article.title }),
+          /* @__PURE__ */ jsx("span", { className: `block mt-3 text-[1.05rem] leading-[1.5] line-clamp-3 ${developing ? "text-white/85" : "text-neutral-600"}`, children: article.highlights?.[0] ?? article.excerpt }),
+          /* @__PURE__ */ jsxs("span", { className: `inline-flex items-center gap-1 mt-4 text-[15px] font-bold border-b-2 pb-0.5 ${developing ? "border-white" : "border-secondary group-hover:text-primary group-hover:border-primary"}`, children: [
+            developing ? "Read the latest" : "Read the explainer",
+            " ",
+            /* @__PURE__ */ jsx(ChevronRight, { className: "w-4 h-4" })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx(StoryImage, { article, sizes: "(min-width: 768px) 320px, (min-width: 640px) 240px, 100vw", className: "order-first sm:order-none aspect-[16/9] sm:aspect-auto sm:h-full" })
+      ]
+    }
+  );
+}
+const noSubscribe = () => () => {
+};
+const formatToday = () => (/* @__PURE__ */ new Date()).toLocaleDateString("en-IN", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric"
+});
 const deskOrder$1 = ["News", "World", "Business", "Science & Tech", "Sport", "Culture"];
 function groupByDesk(sections) {
   return deskOrder$1.map((desk) => ({ desk, sections: sections.filter((s) => s.desk === desk) })).filter((group) => group.sections.length > 0);
@@ -791,7 +1051,7 @@ function SectionLinks({ sections, className = "" }) {
   const linkClass = ({ isActive }) => `relative shrink-0 px-3 py-2.5 text-[15px] whitespace-nowrap transition-colors ${isActive ? "font-bold text-secondary after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-primary" : "text-neutral-700 hover:text-primary"}`;
   return /* @__PURE__ */ jsxs("div", { className: `flex items-center overflow-x-auto scrollbar-hide ${className}`, children: [
     /* @__PURE__ */ jsx(NavLink, { to: "/", end: true, className: linkClass, children: "Home" }),
-    sections.map((cat) => /* @__PURE__ */ jsx(NavLink, { to: `/category/${cat.slug}`, className: linkClass, children: cat.name }, cat.slug))
+    sections.map((cat) => /* @__PURE__ */ jsx(NavLink, { to: categoryPath(cat.slug), className: linkClass, children: cat.name }, cat.slug))
   ] });
 }
 function SearchPanel({ onClose }) {
@@ -819,7 +1079,7 @@ function SearchPanel({ onClose }) {
       }
     ),
     /* @__PURE__ */ jsxs("ul", { className: "mt-4 divide-y divide-neutral-200", children: [
-      results.map((a) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, { to: `/article/${a.id}`, onClick: onClose, className: "story-link group block py-4", children: [
+      results.map((a) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, { to: articlePath(a.id), onClick: onClose, className: "story-link group block py-4", children: [
         /* @__PURE__ */ jsx("span", { className: "kicker", children: a.category }),
         /* @__PURE__ */ jsx("span", { className: "headline-md block mt-1.5", children: a.title }),
         /* @__PURE__ */ jsx("span", { className: "meta block mt-1", children: a.publishedAt })
@@ -836,25 +1096,15 @@ function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [showCompact, setShowCompact] = useState(false);
-  const [breakingIdx, setBreakingIdx] = useState(0);
   const location = useLocation();
   const sections = getActiveCategories();
   const closeSearch = useCallback(() => setIsSearchOpen(false), []);
-  const today = (/* @__PURE__ */ new Date()).toLocaleDateString("en-IN", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
+  const today = useSyncExternalStore(noSubscribe, formatToday, () => "");
   useEffect(() => {
     const onScroll = () => setShowCompact(window.scrollY > 220);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  useEffect(() => {
-    const id = setInterval(() => setBreakingIdx((i) => (i + 1) % breakingHeadlines.length), 5e3);
-    return () => clearInterval(id);
   }, []);
   const [lastPath, setLastPath] = useState(location.pathname);
   if (lastPath !== location.pathname) {
@@ -868,8 +1118,9 @@ function Header() {
   const iconButton = "p-2 text-secondary hover:bg-neutral-100 transition-colors";
   return /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsxs("header", { className: "bg-white", children: [
+      /* @__PURE__ */ jsx(NewsTicker, { articles: getTickerArticles() }),
       /* @__PURE__ */ jsx("div", { className: "border-b border-neutral-200", children: /* @__PURE__ */ jsxs("div", { className: "container-page flex items-center justify-between h-9 text-[13px]", children: [
-        /* @__PURE__ */ jsx("span", { className: "text-neutral-600", suppressHydrationWarning: true, children: today }),
+        /* @__PURE__ */ jsx("span", { className: "text-neutral-600", children: today }),
         /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-5", children: [
           /* @__PURE__ */ jsx("a", { href: "#newsletter", className: "hidden sm:inline text-neutral-600 hover:text-primary", children: "Newsletters" }),
           /* @__PURE__ */ jsx("span", { className: "hidden sm:inline text-neutral-600", children: "India Edition" }),
@@ -890,14 +1141,7 @@ function Header() {
           /* @__PURE__ */ jsx("a", { href: "#newsletter", className: "hidden sm:inline-flex btn-primary py-2 px-4 text-[14px]", children: "Sign up" })
         ] })
       ] }) }),
-      /* @__PURE__ */ jsx("nav", { "aria-label": "Sections", className: "border-y border-secondary", children: /* @__PURE__ */ jsx("div", { className: "container-page", children: /* @__PURE__ */ jsx(SectionLinks, { sections, className: "lg:justify-center -mx-3" }) }) }),
-      /* @__PURE__ */ jsx("div", { className: "border-b border-neutral-200", children: /* @__PURE__ */ jsxs("div", { className: "container-page flex items-center gap-3 py-2.5 text-[15px]", children: [
-        /* @__PURE__ */ jsxs("span", { className: "live-badge shrink-0", children: [
-          /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white breaking-pulse" }),
-          " Breaking"
-        ] }),
-        /* @__PURE__ */ jsx("p", { className: "truncate text-secondary fade-in", children: breakingHeadlines[breakingIdx] }, breakingIdx)
-      ] }) })
+      /* @__PURE__ */ jsx("nav", { "aria-label": "Sections", className: "border-y border-secondary", children: /* @__PURE__ */ jsx("div", { className: "container-page", children: /* @__PURE__ */ jsx(SectionLinks, { sections, className: "lg:justify-center -mx-3" }) }) })
     ] }),
     /* @__PURE__ */ jsx(
       "div",
@@ -928,10 +1172,10 @@ function Header() {
           groupByDesk(sections).map(({ desk, sections: deskSections }) => /* @__PURE__ */ jsxs("div", { className: "mt-5", children: [
             /* @__PURE__ */ jsx("p", { className: "kicker text-neutral-500", children: desk }),
             /* @__PURE__ */ jsx("ul", { className: "mt-1", children: deskSections.map((cat) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(
-              Link,
+              NavLink,
               {
-                to: `/category/${cat.slug}`,
-                className: `flex items-center justify-between py-2.5 text-[1.1rem] border-b border-neutral-200 ${location.pathname === `/category/${cat.slug}` ? "font-bold text-primary" : "text-secondary hover:text-primary"}`,
+                to: categoryPath(cat.slug),
+                className: ({ isActive }) => `flex items-center justify-between py-2.5 text-[1.1rem] border-b border-neutral-200 ${isActive ? "font-bold text-primary" : "text-secondary hover:text-primary"}`,
                 children: [
                   cat.name,
                   " ",
@@ -986,7 +1230,7 @@ function Footer() {
         ] }),
         /* @__PURE__ */ jsx("div", { className: "lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8", children: desks.map(({ desk, sections: deskSections }) => /* @__PURE__ */ jsxs("div", { children: [
           /* @__PURE__ */ jsx("h3", { className: "kicker text-secondary", children: desk }),
-          /* @__PURE__ */ jsx("ul", { className: "mt-3 space-y-2", children: deskSections.map((cat) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, { to: `/category/${cat.slug}`, className: "text-[15px] text-neutral-700 hover:text-primary", children: cat.name }) }, cat.slug)) })
+          /* @__PURE__ */ jsx("ul", { className: "mt-3 space-y-2", children: deskSections.map((cat) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, { to: categoryPath(cat.slug), className: "text-[15px] text-neutral-700 hover:text-primary", children: cat.name }) }, cat.slug)) })
         ] }, desk)) }),
         /* @__PURE__ */ jsxs("div", { className: "lg:col-span-3 grid grid-cols-2 gap-6", children: [
           /* @__PURE__ */ jsxs("div", { children: [
@@ -1008,168 +1252,6 @@ function Footer() {
         /* @__PURE__ */ jsx("p", { children: "New Delhi, India · info@fista.in" })
       ] })
     ] }) })
-  ] });
-}
-const statusLabel = {
-  live: "Live",
-  completed: "Result",
-  upcoming: "Upcoming"
-};
-function LiveScoreWidget({ matches }) {
-  return /* @__PURE__ */ jsxs("div", { children: [
-    /* @__PURE__ */ jsxs("div", { className: "section-head mb-0", children: [
-      /* @__PURE__ */ jsx("h2", { className: "section-head-title", children: "Scores" }),
-      matches.some((m) => m.status === "live") && /* @__PURE__ */ jsxs("span", { className: "live-badge", children: [
-        /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white breaking-pulse" }),
-        " Live"
-      ] })
-    ] }),
-    /* @__PURE__ */ jsx("ul", { className: "divide-y divide-neutral-200", children: matches.map((match) => /* @__PURE__ */ jsxs("li", { className: "py-3", children: [
-      /* @__PURE__ */ jsxs("div", { className: "flex items-baseline justify-between gap-3 mb-2", children: [
-        /* @__PURE__ */ jsx("span", { className: "text-[13px] italic text-neutral-500 truncate", children: match.tournament }),
-        /* @__PURE__ */ jsx("span", { className: `text-[11px] font-bold uppercase tracking-[0.1em] shrink-0 ${match.status === "live" ? "text-primary" : "text-neutral-400"}`, children: statusLabel[match.status] })
-      ] }),
-      /* @__PURE__ */ jsx("div", { className: "space-y-1", children: [match.team1, match.team2].map((team, i) => /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-3 text-[15px]", children: [
-        /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-2 min-w-0", children: [
-          /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: team.flag }),
-          /* @__PURE__ */ jsx("span", { className: "font-bold truncate", children: team.name })
-        ] }),
-        /* @__PURE__ */ jsxs("span", { className: "tabular-nums shrink-0", children: [
-          /* @__PURE__ */ jsx("span", { className: "font-bold", children: team.score }),
-          team.overs && /* @__PURE__ */ jsx("span", { className: "text-[12px] text-neutral-500 ml-1.5", children: team.overs })
-        ] })
-      ] }, i)) })
-    ] }, match.id)) })
-  ] });
-}
-const SITE = {
-  name: "The Fista",
-  url: "https://thefista.in",
-  // Trailing-slash-free base. All canonical URLs are built from this.
-  locale: "en_IN",
-  language: "en",
-  twitter: "@thefista",
-  // Square "Fi" mark — Google shows schema logos and favicons in square/round slots.
-  logo: "https://thefista.in/icon-512.png",
-  logoSize: 512,
-  // 1200x630 full-wordmark card for link previews when a page has no image.
-  defaultImage: "https://thefista.in/og-default.png",
-  description: "The Fista is India's trusted news platform — credible, in-depth coverage of cricket, politics, business, health, Bollywood, education and technology."
-};
-function absoluteUrl(path = "/") {
-  if (path.startsWith("http")) return path;
-  const clean = path.startsWith("/") ? path : `/${path}`;
-  return `${SITE.url}${clean === "/" ? "/" : clean.replace(/\/$/, "")}`;
-}
-function absoluteImage(src) {
-  if (!src) return SITE.defaultImage;
-  if (src.startsWith("http")) return src;
-  return `${SITE.url}${src.startsWith("/") ? src : `/${src}`}`;
-}
-function toISODate(display, time = "09:00") {
-  const parsed = /* @__PURE__ */ new Date(`${display} ${time}:00 GMT+0530`);
-  if (isNaN(parsed.getTime())) return (/* @__PURE__ */ new Date()).toISOString();
-  return parsed.toISOString();
-}
-const LOCAL_IMAGE = /^(\/images\/articles\/.+)\.jpg$/;
-function imageVariant(article, variant) {
-  const match = article.imageUrl.match(LOCAL_IMAGE);
-  return match ? `${match[1]}-${variant}.jpg` : void 0;
-}
-function imageSrcSet(article) {
-  const small = imageVariant(article, "800");
-  if (!small || !article.imageWidth) return void 0;
-  return `${small} 800w, ${article.imageUrl} ${article.imageWidth}w`;
-}
-function Kicker({ article, className = "" }) {
-  return /* @__PURE__ */ jsx("span", { className: `kicker ${className}`, children: getCategory(article.category)?.name ?? article.category });
-}
-function StoryMeta({ article, author = true, readTime = false, className = "" }) {
-  return /* @__PURE__ */ jsxs("p", { className: `meta ${className}`, children: [
-    author && /* @__PURE__ */ jsxs(Fragment, { children: [
-      /* @__PURE__ */ jsx("span", { className: "not-italic font-bold text-neutral-700", children: article.author }),
-      /* @__PURE__ */ jsx("span", { className: "mx-1.5", children: "·" })
-    ] }),
-    /* @__PURE__ */ jsx("time", { dateTime: toISODate(article.publishedAt), children: article.publishedAt }),
-    readTime && /* @__PURE__ */ jsxs(Fragment, { children: [
-      /* @__PURE__ */ jsx("span", { className: "mx-1.5", children: "·" }),
-      article.readTime
-    ] })
-  ] });
-}
-function StoryImage({ article, className = "aspect-[3/2]", priority = false, eager = false, sizes = "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" }) {
-  const srcSet = imageSrcSet(article);
-  return /* @__PURE__ */ jsx("div", { className: `overflow-hidden bg-neutral-100 ${className}`, children: /* @__PURE__ */ jsx(
-    "img",
-    {
-      src: article.imageUrl,
-      srcSet,
-      sizes: srcSet ? sizes : void 0,
-      alt: article.imageAlt || article.title,
-      width: article.imageWidth,
-      height: article.imageHeight,
-      loading: priority || eager ? "eager" : "lazy",
-      decoding: priority ? "sync" : "async",
-      fetchPriority: priority ? "high" : void 0,
-      className: "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-    }
-  ) });
-}
-function SectionHead({ title, to, as: Tag = "h2" }) {
-  return /* @__PURE__ */ jsxs("div", { className: "section-head", children: [
-    /* @__PURE__ */ jsx(Tag, { className: "section-head-title", children: to ? /* @__PURE__ */ jsx(Link, { to, className: "hover:text-primary transition-colors", children: title }) : title }),
-    to && /* @__PURE__ */ jsxs(Link, { to, className: "text-[13px] font-bold text-neutral-600 hover:text-primary inline-flex items-center gap-0.5 shrink-0", children: [
-      "More ",
-      /* @__PURE__ */ jsx(ChevronRight, { className: "w-3.5 h-3.5" })
-    ] })
-  ] });
-}
-function StandardStory({ article, size = "md", excerpt = false, image = true, priority = false, eager = false }) {
-  return /* @__PURE__ */ jsxs(Link, { to: `/article/${article.id}`, className: "story-link group block", children: [
-    image && /* @__PURE__ */ jsx(StoryImage, { article, priority, eager, className: "aspect-[3/2] mb-3" }),
-    /* @__PURE__ */ jsx(Kicker, { article }),
-    /* @__PURE__ */ jsx("h3", { className: `headline-${size} mt-2 transition-colors`, children: article.title }),
-    excerpt && /* @__PURE__ */ jsx("p", { className: "standfirst mt-2 line-clamp-3", children: article.excerpt }),
-    /* @__PURE__ */ jsx(StoryMeta, { article, className: "mt-2" })
-  ] });
-}
-function CompactStory({ article, image = true }) {
-  return /* @__PURE__ */ jsxs(Link, { to: `/article/${article.id}`, className: "story-link group flex gap-4 items-start", children: [
-    /* @__PURE__ */ jsxs("div", { className: "flex-1 min-w-0", children: [
-      /* @__PURE__ */ jsx(Kicker, { article }),
-      /* @__PURE__ */ jsx("h3", { className: "headline-sm mt-1.5 transition-colors", children: article.title }),
-      /* @__PURE__ */ jsx(StoryMeta, { article, author: false, className: "mt-1.5" })
-    ] }),
-    image && /* @__PURE__ */ jsx(StoryImage, { article, sizes: "112px", className: "w-24 sm:w-28 aspect-[3/2] shrink-0" })
-  ] });
-}
-function RankedList({ articles: articles2 }) {
-  return /* @__PURE__ */ jsx("ol", { className: "divide-y divide-neutral-200", children: articles2.map((article, idx) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, { to: `/article/${article.id}`, className: "story-link group flex gap-4 py-3.5", children: [
-    /* @__PURE__ */ jsx("span", { className: "text-[2rem] leading-[0.9] font-bold text-primary w-7 shrink-0 tabular-nums", children: idx + 1 }),
-    /* @__PURE__ */ jsxs("div", { className: "min-w-0", children: [
-      /* @__PURE__ */ jsx("h3", { className: "headline-sm transition-colors", children: article.title }),
-      /* @__PURE__ */ jsx(StoryMeta, { article, author: false, className: "mt-1" })
-    ] })
-  ] }) }, article.id)) });
-}
-function NewsletterBox({ title = "The Morning Briefing", blurb = "The day’s essential stories and analysis, in your inbox before breakfast." }) {
-  return /* @__PURE__ */ jsxs("div", { className: "bg-paper border-t-[3px] border-secondary p-5", children: [
-    /* @__PURE__ */ jsx("p", { className: "kicker", children: "Newsletter" }),
-    /* @__PURE__ */ jsx("h3", { className: "text-[1.35rem] font-bold leading-tight mt-2", children: title }),
-    /* @__PURE__ */ jsx("p", { className: "text-[15px] text-neutral-600 leading-snug mt-1.5 mb-4", children: blurb }),
-    /* @__PURE__ */ jsxs("form", { onSubmit: (e) => e.preventDefault(), className: "flex flex-col gap-2", children: [
-      /* @__PURE__ */ jsx(
-        "input",
-        {
-          type: "email",
-          required: true,
-          "aria-label": "Email address",
-          placeholder: "Your email address",
-          className: "w-full px-3 py-2.5 bg-white border border-neutral-300 text-[15px] placeholder-neutral-400 focus:outline-none focus:border-secondary"
-        }
-      ),
-      /* @__PURE__ */ jsx("button", { type: "submit", className: "btn-primary w-full", children: "Sign up" })
-    ] })
   ] });
 }
 function buildMetaTags(data) {
@@ -1206,6 +1288,7 @@ function buildMetaTags(data) {
     tags.push({ property: "article:modified_time", content: data.modifiedTime || data.publishedTime || "" });
     if (data.author) tags.push({ property: "article:author", content: data.author });
     if (data.section) tags.push({ property: "article:section", content: data.section });
+    for (const tag of data.tags ?? []) tags.push({ property: "article:tag", content: tag });
     tags.push({ property: "article:publisher", content: SITE.url });
   }
   return tags.filter((t) => t.content);
@@ -1346,7 +1429,7 @@ function buildHomeSeo() {
   };
 }
 function buildCategorySeo(category, articles2) {
-  const url = absoluteUrl(`/category/${category.slug}`);
+  const url = absoluteUrl(categoryPath(category.slug));
   const title = `${category.name} News — Latest ${category.name} Updates | ${SITE.name}`;
   const description = `Latest ${category.name.toLowerCase()} news, analysis and updates from India and around the world, curated by ${SITE.name}.`;
   return {
@@ -1375,7 +1458,7 @@ function buildCategorySeo(category, articles2) {
           itemListElement: articles2.slice(0, 15).map((a, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            url: absoluteUrl(`/article/${a.id}`),
+            url: absoluteUrl(articlePath(a.id)),
             name: a.title
           }))
         }
@@ -1391,9 +1474,10 @@ function buildCategorySeo(category, articles2) {
   };
 }
 function buildArticleSeo(article, category) {
-  const url = absoluteUrl(`/article/${article.id}`);
+  const url = absoluteUrl(articlePath(article.id));
   const image = absoluteImage(article.imageUrl);
   const published = toISODate(article.publishedAt, article.publishedTime);
+  const modified = article.updatedAt ? toISODate(article.updatedAt, article.updatedTime) : published;
   const sectionName = category?.name || article.category;
   const newsArticle = {
     "@context": "https://schema.org",
@@ -1403,8 +1487,9 @@ function buildArticleSeo(article, category) {
     description: article.excerpt,
     image: articleImageNodes(article),
     datePublished: published,
-    dateModified: published,
+    dateModified: modified,
     articleSection: sectionName,
+    ...article.tags?.length ? { keywords: article.tags.join(", ") } : {},
     inLanguage: SITE.language,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -1432,17 +1517,18 @@ function buildArticleSeo(article, category) {
     preloadImageSizes: "(min-width: 1024px) 780px, 100vw",
     ogType: "article",
     publishedTime: published,
-    modifiedTime: published,
+    modifiedTime: modified,
     author: article.author,
     section: sectionName,
-    keywords: `${sectionName}, ${article.title}, India news, ${SITE.name}`,
+    tags: article.tags,
+    keywords: [...article.tags ?? [], sectionName, "India news", SITE.name].join(", "),
     jsonLd: [
       newsArticle,
       {
         "@context": "https://schema.org",
         ...breadcrumbNode([
           { name: "Home", url: `${SITE.url}/` },
-          { name: sectionName, url: absoluteUrl(`/category/${category?.slug || article.category}`) },
+          { name: sectionName, url: absoluteUrl(categoryPath(category?.slug || article.category)) },
           { name: article.title, url }
         ])
       }
@@ -1458,6 +1544,10 @@ function buildNotFoundSeo(path) {
     robots: "noindex, follow"
   };
 }
+function timeLabel(time = "09:00") {
+  const [h, m] = time.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+}
 function HomePage() {
   const latest = getLatestArticles();
   const used = /* @__PURE__ */ new Set();
@@ -1471,63 +1561,83 @@ function HomePage() {
     }
     return picked;
   };
-  const featuredPool = [...getFeaturedArticles(), ...latest];
+  const news = getNewsArticles();
+  const featuredPool = [...news.filter((a) => a.isBreaking), ...getFeaturedArticles(), ...news];
   const [lead] = take(featuredPool, 1);
-  const leadRelated = take(latest.filter((a) => a.category === lead.category), 2);
+  const leadRelated = take(news.filter((a) => a.category === lead.category), 2);
   const [secondary, ...leftText] = take(featuredPool, 3);
-  const latestRail = take(latest, 6);
-  const topStories = take([...getTrendingArticles(), ...latest], 4);
-  const [inDepth] = take(latest, 1);
+  const latestRail = take(news, 6);
+  const topStories = take([...getTrendingArticles(), ...news], 4);
+  const [inDepth] = take(news, 1);
   const mostRead = getTrendingArticles().slice(0, 5);
+  const tracked = news.find((a) => a.isBreaking && a.timeline?.length);
+  const stats = news.flatMap((article) => (article.stats ?? []).map((stat) => ({ article, ...stat })));
+  const numbers = stats.slice(0, stats.length >= 4 ? 4 : 2);
+  const developingBanner = news.find((a) => a.isBreaking);
+  const explainerBanner = news.find((a) => !a.isBreaking && a.highlights?.length);
   const sectionBlocks = getActiveCategories().map((category) => {
     const inSection = latest.filter((a) => a.category === category.id);
     const ordered = [...inSection.filter((a) => !used.has(a.id)), ...inSection.filter((a) => used.has(a.id))];
     return { category, stories: ordered.slice(0, 4) };
   });
+  const bannerSlots = /* @__PURE__ */ new Map();
+  let from = 1;
+  for (const banner of [developingBanner, explainerBanner]) {
+    if (!banner) continue;
+    const clear = (i) => sectionBlocks[i]?.category.id !== banner.category;
+    const slot = sectionBlocks.findIndex((_, i) => i >= from && clear(i - 1) && clear(i));
+    if (slot === -1) continue;
+    bannerSlots.set(slot, banner);
+    from = slot + 2;
+  }
   return /* @__PURE__ */ jsxs("div", { children: [
     /* @__PURE__ */ jsx(Seo, { ...buildHomeSeo() }),
     /* @__PURE__ */ jsx("h1", { className: "sr-only", children: "The Fista — News, analysis and opinion from India and the world" }),
-    /* @__PURE__ */ jsx("section", { className: "container-page pt-6 lg:pt-8", "aria-label": "Top news", children: /* @__PURE__ */ jsxs("div", { className: "grid lg:grid-cols-12", children: [
-      /* @__PURE__ */ jsxs("div", { className: "lg:col-span-6 lg:order-2 lg:px-6 pb-6 lg:pb-0", children: [
-        /* @__PURE__ */ jsxs(Link, { to: `/article/${lead.id}`, className: "story-link group block", children: [
+    /* @__PURE__ */ jsx("section", { className: "container-page pt-6 lg:pt-8", "aria-label": "Top news", children: /* @__PURE__ */ jsxs("div", { className: "grid md:grid-cols-2 lg:grid-cols-12", children: [
+      /* @__PURE__ */ jsxs("div", { className: "md:col-span-2 lg:col-span-6 lg:order-2 lg:px-6 pb-6 lg:pb-0", children: [
+        /* @__PURE__ */ jsxs(Link, { to: articlePath(lead.id), className: "story-link group block", children: [
           /* @__PURE__ */ jsx(StoryImage, { article: lead, priority: true, sizes: "(min-width: 1024px) 560px, 100vw", className: "aspect-[3/2] mb-4" }),
           /* @__PURE__ */ jsx(Kicker, { article: lead }),
           /* @__PURE__ */ jsx("h2", { className: "headline-xl mt-2.5 transition-colors", children: lead.title }),
           /* @__PURE__ */ jsx("p", { className: "standfirst text-[1.15rem] mt-3", children: lead.excerpt }),
           /* @__PURE__ */ jsx(StoryMeta, { article: lead, readTime: true, className: "mt-3" })
         ] }),
-        leadRelated.length > 0 && /* @__PURE__ */ jsx("ul", { className: "mt-5 pt-4 rule grid sm:grid-cols-2 gap-4", children: leadRelated.map((a) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, { to: `/article/${a.id}`, className: "story-link group block", children: [
+        lead.highlights && /* @__PURE__ */ jsx(KeyPoints, { points: lead.highlights, className: "mt-5" }),
+        leadRelated.length > 0 && /* @__PURE__ */ jsx("ul", { className: "mt-5 pt-4 rule grid sm:grid-cols-2 gap-4", children: leadRelated.map((a) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, { to: articlePath(a.id), className: "story-link group block", children: [
           /* @__PURE__ */ jsx("span", { className: "text-[11px] font-bold uppercase tracking-[0.12em] text-neutral-500", children: "Related" }),
           /* @__PURE__ */ jsx("h3", { className: "headline-sm mt-1 transition-colors", children: a.title })
         ] }) }, a.id)) })
       ] }),
-      /* @__PURE__ */ jsxs("div", { className: "lg:col-span-3 lg:order-1 lg:pr-6 lg:border-r border-neutral-200 border-t lg:border-t-0 pt-5 lg:pt-0 pb-6 lg:pb-0 divide-y divide-neutral-200", children: [
+      /* @__PURE__ */ jsxs("div", { className: "lg:col-span-3 lg:order-1 md:pr-6 md:border-r border-neutral-200 border-t lg:border-t-0 pt-5 lg:pt-0 pb-6 lg:pb-0 divide-y divide-neutral-200", children: [
         secondary && /* @__PURE__ */ jsx("div", { className: "pb-5", children: /* @__PURE__ */ jsx(StandardStory, { article: secondary, size: "md", excerpt: true, eager: true }) }),
         leftText.map((a) => /* @__PURE__ */ jsx("div", { className: "py-5 last:pb-0", children: /* @__PURE__ */ jsx(StandardStory, { article: a, size: "sm", image: false, excerpt: true }) }, a.id))
       ] }),
-      /* @__PURE__ */ jsxs("aside", { className: "lg:col-span-3 lg:order-3 lg:pl-6 lg:border-l border-neutral-200 border-t lg:border-t-0 pt-5 lg:pt-0", "aria-label": "Latest", children: [
+      /* @__PURE__ */ jsxs("aside", { className: "lg:col-span-3 lg:order-3 md:pl-6 lg:border-l border-neutral-200 border-t lg:border-t-0 pt-5 lg:pt-0 pb-6 md:pb-0", "aria-label": "Latest", children: [
         /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 mb-1", children: [
           /* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-primary breaking-pulse" }),
           /* @__PURE__ */ jsx("h2", { className: "text-[1.15rem] font-bold", children: "The Latest" })
         ] }),
         /* @__PURE__ */ jsx("ol", { className: "relative border-l border-neutral-200 ml-1 mt-3", children: latestRail.map((a) => /* @__PURE__ */ jsxs("li", { className: "relative pl-4 pb-4 last:pb-0", children: [
           /* @__PURE__ */ jsx("span", { className: "absolute -left-[4.5px] top-1.5 w-2 h-2 rounded-full bg-white border-2 border-primary" }),
-          /* @__PURE__ */ jsxs(Link, { to: `/article/${a.id}`, className: "story-link group block", children: [
+          /* @__PURE__ */ jsxs(Link, { to: articlePath(a.id), className: "story-link group block", children: [
             /* @__PURE__ */ jsxs("span", { className: "text-[12px] italic text-neutral-500", children: [
               a.publishedAt,
+              a.publishedTime && `, ${timeLabel(a.publishedTime)}`,
               " · ",
               /* @__PURE__ */ jsx("span", { className: "not-italic font-bold uppercase tracking-[0.1em] text-[10.5px] text-primary", children: a.category })
             ] }),
             /* @__PURE__ */ jsx("h3", { className: "headline-sm text-[1rem] mt-0.5 transition-colors", children: a.title })
           ] })
-        ] }, a.id)) })
+        ] }, a.id)) }),
+        tracked && /* @__PURE__ */ jsx("div", { className: "mt-6", children: /* @__PURE__ */ jsx(StoryTracker, { article: tracked }) })
       ] })
     ] }) }),
+    numbers.length >= 2 && /* @__PURE__ */ jsx("div", { className: "mt-10 lg:mt-12", children: /* @__PURE__ */ jsx(NumbersBand, { items: numbers }) }),
     topStories.length > 0 && /* @__PURE__ */ jsxs("section", { className: "container-page mt-10 lg:mt-12", "aria-label": "Top stories", children: [
       /* @__PURE__ */ jsx(SectionHead, { title: "Top Stories" }),
       /* @__PURE__ */ jsx("div", { className: "grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8", children: topStories.map((a) => /* @__PURE__ */ jsx(StandardStory, { article: a, size: "sm", eager: true }, a.id)) })
     ] }),
-    inDepth && /* @__PURE__ */ jsx("section", { className: "bg-paper mt-12 lg:mt-14", "aria-label": "In depth", children: /* @__PURE__ */ jsx("div", { className: "container-page py-10 lg:py-14", children: /* @__PURE__ */ jsxs(Link, { to: `/article/${inDepth.id}`, className: "story-link group grid lg:grid-cols-12 gap-6 lg:gap-10 items-center", children: [
+    inDepth && /* @__PURE__ */ jsx("section", { className: "bg-paper mt-12 lg:mt-14", "aria-label": "In depth", children: /* @__PURE__ */ jsx("div", { className: "container-page py-10 lg:py-14", children: /* @__PURE__ */ jsxs(Link, { to: articlePath(inDepth.id), className: "story-link group grid lg:grid-cols-12 gap-6 lg:gap-10 items-center", children: [
       /* @__PURE__ */ jsx(StoryImage, { article: inDepth, sizes: "(min-width: 1024px) 680px, 100vw", className: "lg:col-span-7 aspect-[16/10]" }),
       /* @__PURE__ */ jsxs("div", { className: "lg:col-span-5", children: [
         /* @__PURE__ */ jsxs("p", { className: "kicker", children: [
@@ -1544,26 +1654,30 @@ function HomePage() {
       ] })
     ] }) }) }),
     /* @__PURE__ */ jsx("div", { className: "container-page mt-12 lg:mt-14", children: /* @__PURE__ */ jsxs("div", { className: "grid lg:grid-cols-12 gap-10 lg:gap-8", children: [
-      /* @__PURE__ */ jsx("div", { className: "lg:col-span-8 space-y-12", children: sectionBlocks.map(({ category, stories }) => {
+      /* @__PURE__ */ jsx("div", { className: "lg:col-span-8 space-y-12", children: sectionBlocks.map(({ category, stories }, idx) => {
         const [first, ...rest] = stories;
         if (!first) return null;
-        return /* @__PURE__ */ jsxs("section", { "aria-label": category.name, children: [
-          /* @__PURE__ */ jsx(SectionHead, { title: category.name, to: `/category/${category.slug}` }),
-          rest.length > 0 ? /* @__PURE__ */ jsxs("div", { className: "grid gap-6 sm:grid-cols-2", children: [
-            /* @__PURE__ */ jsx(StandardStory, { article: first, size: "md", excerpt: true }),
-            /* @__PURE__ */ jsx("ul", { className: "divide-y divide-neutral-200 -mt-4 sm:mt-0", children: rest.map((a) => /* @__PURE__ */ jsx("li", { className: "py-4 sm:first:pt-0", children: /* @__PURE__ */ jsx(CompactStory, { article: a }) }, a.id)) })
-          ] }) : (
-            // A lone story sits side by side so it doesn't balloon to full width.
-            /* @__PURE__ */ jsxs(Link, { to: `/article/${first.id}`, className: "story-link group grid gap-5 sm:grid-cols-2 items-center", children: [
-              /* @__PURE__ */ jsx(StoryImage, { article: first }),
-              /* @__PURE__ */ jsxs("div", { children: [
-                /* @__PURE__ */ jsx(Kicker, { article: first }),
-                /* @__PURE__ */ jsx("h3", { className: "headline-md mt-2 transition-colors", children: first.title }),
-                /* @__PURE__ */ jsx("p", { className: "standfirst mt-2 line-clamp-3", children: first.excerpt }),
-                /* @__PURE__ */ jsx(StoryMeta, { article: first, className: "mt-2" })
+        const banner = bannerSlots.get(idx);
+        return /* @__PURE__ */ jsxs(Fragment$1, { children: [
+          banner && /* @__PURE__ */ jsx(StoryBanner, { article: banner, variant: banner.isBreaking ? "developing" : "explainer" }),
+          /* @__PURE__ */ jsxs("section", { "aria-label": category.name, children: [
+            /* @__PURE__ */ jsx(SectionHead, { title: category.name, to: categoryPath(category.slug) }),
+            rest.length > 0 ? /* @__PURE__ */ jsxs("div", { className: "grid gap-6 sm:grid-cols-2", children: [
+              /* @__PURE__ */ jsx(StandardStory, { article: first, size: "md", excerpt: true }),
+              /* @__PURE__ */ jsx("ul", { className: "divide-y divide-neutral-200 -mt-4 sm:mt-0", children: rest.map((a) => /* @__PURE__ */ jsx("li", { className: "py-4 sm:first:pt-0", children: /* @__PURE__ */ jsx(CompactStory, { article: a }) }, a.id)) })
+            ] }) : (
+              // A lone story sits side by side so it doesn't balloon to full width.
+              /* @__PURE__ */ jsxs(Link, { to: articlePath(first.id), className: "story-link group grid gap-5 sm:grid-cols-2 items-center", children: [
+                /* @__PURE__ */ jsx(StoryImage, { article: first }),
+                /* @__PURE__ */ jsxs("div", { children: [
+                  /* @__PURE__ */ jsx(Kicker, { article: first }),
+                  /* @__PURE__ */ jsx("h3", { className: "headline-md mt-2 transition-colors", children: first.title }),
+                  /* @__PURE__ */ jsx("p", { className: "standfirst mt-2 line-clamp-3", children: first.excerpt }),
+                  /* @__PURE__ */ jsx(StoryMeta, { article: first, className: "mt-2" })
+                ] })
               ] })
-            ] })
-          )
+            )
+          ] })
         ] }, category.id);
       }) }),
       /* @__PURE__ */ jsx("aside", { className: "lg:col-span-4", "aria-label": "Most read and scores", children: /* @__PURE__ */ jsxs("div", { className: "lg:sticky lg:top-16 space-y-10", children: [
@@ -1571,7 +1685,6 @@ function HomePage() {
           /* @__PURE__ */ jsx(SectionHead, { title: "Most Read" }),
           /* @__PURE__ */ jsx("div", { className: "-mt-3.5", children: /* @__PURE__ */ jsx(RankedList, { articles: mostRead }) })
         ] }),
-        /* @__PURE__ */ jsx(LiveScoreWidget, { matches: liveMatches }),
         /* @__PURE__ */ jsx(NewsletterBox, {})
       ] }) })
     ] }) })
@@ -1593,7 +1706,7 @@ function NotFoundPage() {
       /* @__PURE__ */ jsx("div", { className: "flex flex-wrap items-center justify-center gap-2", children: getActiveCategories().map((cat) => /* @__PURE__ */ jsx(
         Link,
         {
-          to: `/category/${cat.slug}`,
+          to: categoryPath(cat.slug),
           className: "px-3.5 py-1.5 text-[15px] border border-neutral-300 hover:border-secondary hover:bg-secondary hover:text-white transition-colors",
           children: cat.name
         },
@@ -1634,12 +1747,12 @@ function CategoryPage() {
             category.desk,
             ":"
           ] }),
-          deskSiblings.map((c) => /* @__PURE__ */ jsx(NavLink, { to: `/category/${c.slug}`, className: "font-bold hover:text-primary", children: c.name }, c.slug))
+          deskSiblings.map((c) => /* @__PURE__ */ jsx(NavLink, { to: categoryPath(c.slug), className: "font-bold hover:text-primary", children: c.name }, c.slug))
         ] })
       ] })
     ] }),
     lead && /* @__PURE__ */ jsx("section", { className: "container-page mt-8", "aria-label": `Top ${category.name} stories`, children: /* @__PURE__ */ jsxs("div", { className: `grid gap-8 ${secondary.length ? "lg:grid-cols-12" : ""}`, children: [
-      /* @__PURE__ */ jsxs(Link, { to: `/article/${lead.id}`, className: `story-link group grid gap-5 md:grid-cols-5 items-start ${secondary.length ? "lg:col-span-8" : ""}`, children: [
+      /* @__PURE__ */ jsxs(Link, { to: articlePath(lead.id), className: `story-link group grid gap-5 md:grid-cols-5 items-start ${secondary.length ? "lg:col-span-8" : ""}`, children: [
         /* @__PURE__ */ jsx(StoryImage, { article: lead, priority: true, sizes: "(min-width: 1024px) 480px, (min-width: 768px) 60vw, 100vw", className: "md:col-span-3 aspect-[3/2]" }),
         /* @__PURE__ */ jsxs("div", { className: "md:col-span-2", children: [
           /* @__PURE__ */ jsx(Kicker, { article: lead }),
@@ -1653,7 +1766,7 @@ function CategoryPage() {
     /* @__PURE__ */ jsx("div", { className: "container-page mt-12", children: /* @__PURE__ */ jsxs("div", { className: "grid lg:grid-cols-12 gap-10 lg:gap-8", children: [
       /* @__PURE__ */ jsxs("div", { className: "lg:col-span-8", children: [
         /* @__PURE__ */ jsx(SectionHead, { title: `Latest in ${category.name}` }),
-        stream.length > 0 ? /* @__PURE__ */ jsx("ul", { className: "divide-y divide-neutral-200 -mt-1", children: stream.map((a) => /* @__PURE__ */ jsx("li", { className: "py-5 first:pt-0", children: /* @__PURE__ */ jsxs(Link, { to: `/article/${a.id}`, className: "story-link group grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_auto] gap-4 sm:gap-6 items-start", children: [
+        stream.length > 0 ? /* @__PURE__ */ jsx("ul", { className: "divide-y divide-neutral-200 -mt-1", children: stream.map((a) => /* @__PURE__ */ jsx("li", { className: "py-5 first:pt-0", children: /* @__PURE__ */ jsxs(Link, { to: articlePath(a.id), className: "story-link group grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_auto] gap-4 sm:gap-6 items-start", children: [
           /* @__PURE__ */ jsx("span", { className: "hidden sm:block meta not-italic text-[13px] pt-0.5", children: a.publishedAt }),
           /* @__PURE__ */ jsxs("div", { className: "min-w-0", children: [
             /* @__PURE__ */ jsx("h3", { className: "headline-md transition-colors", children: a.title }),
@@ -1672,7 +1785,7 @@ function CategoryPage() {
         ] }),
         /* @__PURE__ */ jsxs("div", { className: "mt-12", children: [
           /* @__PURE__ */ jsx(SectionHead, { title: "Explore other sections", as: "h3" }),
-          /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2 -mt-1", children: sections.filter((c) => c.id !== category.id).map((c) => /* @__PURE__ */ jsx(Link, { to: `/category/${c.slug}`, className: "px-3.5 py-1.5 text-[15px] border border-neutral-300 hover:border-secondary hover:bg-secondary hover:text-white transition-colors", children: c.name }, c.slug)) })
+          /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2 -mt-1", children: sections.filter((c) => c.id !== category.id).map((c) => /* @__PURE__ */ jsx(Link, { to: categoryPath(c.slug), className: "px-3.5 py-1.5 text-[15px] border border-neutral-300 hover:border-secondary hover:bg-secondary hover:text-white transition-colors", children: c.name }, c.slug)) })
         ] })
       ] }),
       /* @__PURE__ */ jsx("aside", { className: "lg:col-span-4", "aria-label": "Most read", children: /* @__PURE__ */ jsxs("div", { className: "lg:sticky lg:top-16 space-y-10", children: [
@@ -1713,7 +1826,7 @@ function ArticlePage() {
   if (!article) {
     return /* @__PURE__ */ jsx(NotFoundPage, {});
   }
-  const articleUrl = typeof window !== "undefined" ? window.location.href : `https://thefista.in/article/${article.id}`;
+  const articleUrl = absoluteUrl(articlePath(article.id));
   const encodedUrl = encodeURIComponent(articleUrl);
   const encodedTitle = encodeURIComponent(article.title);
   const encodedExcerpt = encodeURIComponent(article.excerpt);
@@ -1748,7 +1861,7 @@ function ArticlePage() {
   const imageCredit = article.imageCredit || "The Fista";
   const heroSrcSet = imageSrcSet(article);
   const sectionName = category?.name || article.category;
-  const sectionPath = `/category/${category?.slug || article.category}`;
+  const sectionPath = categoryPath(category?.slug || article.category);
   const shareButtons = /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5", children: [
     [
       { platform: "facebook", icon: Facebook, label: "Facebook" },
@@ -1798,9 +1911,20 @@ function ArticlePage() {
                   /* @__PURE__ */ jsx("span", { className: "font-bold", children: article.author })
                 ] }),
                 /* @__PURE__ */ jsxs("p", { className: "meta mt-1", children: [
-                  /* @__PURE__ */ jsx("time", { dateTime: toISODate(article.publishedAt), children: article.publishedAt }),
+                  /* @__PURE__ */ jsxs("time", { dateTime: toISODate(article.publishedAt, article.publishedTime), children: [
+                    article.publishedAt,
+                    article.publishedTime && `, ${timeLabel(article.publishedTime)} IST`
+                  ] }),
                   /* @__PURE__ */ jsx("span", { className: "mx-1.5", children: "·" }),
                   article.readTime
+                ] }),
+                article.updatedAt && /* @__PURE__ */ jsxs("p", { className: "meta mt-0.5", children: [
+                  "Updated",
+                  " ",
+                  /* @__PURE__ */ jsxs("time", { dateTime: toISODate(article.updatedAt, article.updatedTime), children: [
+                    article.updatedAt,
+                    article.updatedTime && `, ${timeLabel(article.updatedTime)} IST`
+                  ] })
                 ] })
               ] })
             ] }),
@@ -1840,6 +1964,7 @@ function ArticlePage() {
             ] })
           ] })
         ] }),
+        article.highlights && /* @__PURE__ */ jsx(KeyPoints, { points: article.highlights, className: "max-w-[680px] mt-8" }),
         /* @__PURE__ */ jsx(
           "div",
           {
@@ -1847,6 +1972,10 @@ function ArticlePage() {
             dangerouslySetInnerHTML: { __html: article.content }
           }
         ),
+        article.sources && article.sources.length > 0 && /* @__PURE__ */ jsxs("aside", { className: "max-w-[680px] mt-2 text-[15px] text-neutral-600", "aria-label": "Sources", children: [
+          /* @__PURE__ */ jsx("p", { className: "kicker text-neutral-500", children: "Sources" }),
+          /* @__PURE__ */ jsx("ul", { className: "mt-2 space-y-1", children: article.sources.map((source) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: source.url, target: "_blank", rel: "noopener nofollow", className: "underline decoration-neutral-300 underline-offset-2 hover:text-primary", children: source.name }) }, source.url)) })
+        ] }),
         /* @__PURE__ */ jsxs("div", { className: "max-w-[680px] mt-10 pt-5 border-t-[3px] border-secondary flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4", children: [
           /* @__PURE__ */ jsxs("div", { className: "flex items-center flex-wrap gap-2", children: [
             /* @__PURE__ */ jsx("span", { className: "text-[13px] italic text-neutral-500 mr-1", children: "Topics" }),
@@ -1855,14 +1984,14 @@ function ArticlePage() {
           shareButtons
         ] }),
         /* @__PURE__ */ jsxs("div", { className: "max-w-[680px] mt-8 grid sm:grid-cols-2 gap-px bg-neutral-200 border border-neutral-200", children: [
-          prevArticle ? /* @__PURE__ */ jsxs(Link, { to: `/article/${prevArticle.id}`, className: "story-link group bg-white p-5", children: [
+          prevArticle ? /* @__PURE__ */ jsxs(Link, { to: articlePath(prevArticle.id), className: "story-link group bg-white p-5", children: [
             /* @__PURE__ */ jsxs("span", { className: "text-[12px] font-bold uppercase tracking-[0.1em] text-neutral-500 flex items-center gap-1 mb-2", children: [
               /* @__PURE__ */ jsx(ArrowLeft, { className: "w-3.5 h-3.5" }),
               " Previous"
             ] }),
             /* @__PURE__ */ jsx("span", { className: "headline-sm block transition-colors", children: prevArticle.title })
           ] }) : /* @__PURE__ */ jsx("div", { className: "bg-white hidden sm:block" }),
-          nextArticle ? /* @__PURE__ */ jsxs(Link, { to: `/article/${nextArticle.id}`, className: "story-link group bg-white p-5 sm:text-right", children: [
+          nextArticle ? /* @__PURE__ */ jsxs(Link, { to: articlePath(nextArticle.id), className: "story-link group bg-white p-5 sm:text-right", children: [
             /* @__PURE__ */ jsxs("span", { className: "text-[12px] font-bold uppercase tracking-[0.1em] text-neutral-500 flex items-center gap-1 sm:justify-end mb-2", children: [
               "Next ",
               /* @__PURE__ */ jsx(ArrowRight, { className: "w-3.5 h-3.5" })
@@ -1920,37 +2049,49 @@ function render(url) {
 function getRoutes() {
   return [
     "/",
-    ...getActiveCategories().map((c) => `/category/${c.slug}`),
-    ...articles.map((a) => `/article/${a.id}`)
+    ...getActiveCategories().map((c) => categoryPath(c.slug)),
+    ...articles.map((a) => articlePath(a.id))
   ];
 }
+const publishedIso = (a) => toISODate(a.publishedAt, a.publishedTime);
+const modifiedIso = (a) => a.updatedAt ? toISODate(a.updatedAt, a.updatedTime) : publishedIso(a);
 function getNewsEntries() {
-  return articles.map((a) => ({
-    path: `/article/${a.id}`,
+  return getLatestArticles().map((a) => ({
+    path: articlePath(a.id),
     title: a.title,
-    publishedAt: a.publishedAt,
-    publishedTime: a.publishedTime
+    description: a.excerpt,
+    author: a.author,
+    section: getCategory(a.category)?.name ?? a.category,
+    image: absoluteImage(a.imageUrl),
+    published: publishedIso(a),
+    modified: modifiedIso(a)
   }));
 }
 function getSitemapEntries() {
+  const latest = getLatestArticles();
+  const newest = (list) => list.map(modifiedIso).sort().at(-1) ?? "";
   return [
-    { path: "/", lastmod: articles[0]?.publishedAt ?? "", priority: 1, changefreq: "hourly" },
+    { path: "/", lastmod: newest(latest), priority: 1, changefreq: "hourly" },
     ...getActiveCategories().map((c) => ({
-      path: `/category/${c.slug}`,
-      lastmod: articles.find((a) => a.category === c.id)?.publishedAt ?? "",
+      path: categoryPath(c.slug),
+      lastmod: newest(latest.filter((a) => a.category === c.id)),
       priority: 0.8,
       changefreq: "daily"
     })),
-    ...articles.map((a) => ({
-      path: `/article/${a.id}`,
-      lastmod: a.publishedAt,
+    ...latest.map((a) => ({
+      path: articlePath(a.id),
+      lastmod: modifiedIso(a),
       priority: 0.7,
       changefreq: "weekly",
       images: [absoluteImage(a.imageUrl)]
     }))
   ];
 }
+function getArticlesForChecks() {
+  return { articles, categories: categories.map((c) => c.id) };
+}
 export {
+  getArticlesForChecks,
   getNewsEntries,
   getRoutes,
   getSitemapEntries,

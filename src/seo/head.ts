@@ -44,6 +44,7 @@ export function buildMetaTags(data: SeoData): MetaTag[] {
     tags.push({ property: 'article:modified_time', content: data.modifiedTime || data.publishedTime || '' });
     if (data.author) tags.push({ property: 'article:author', content: data.author });
     if (data.section) tags.push({ property: 'article:section', content: data.section });
+    for (const tag of data.tags ?? []) tags.push({ property: 'article:tag', content: tag });
     tags.push({ property: 'article:publisher', content: SITE.url });
   }
 

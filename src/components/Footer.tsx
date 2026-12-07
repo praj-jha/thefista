@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
 import { getActiveCategories } from '../data/articles';
 import type { Desk } from '../types';
+import { categoryPath } from '../lib/paths';
 
 const deskOrder: Desk[] = ['News', 'World', 'Business', 'Science & Tech', 'Sport', 'Culture'];
 
@@ -67,7 +68,7 @@ export default function Footer() {
                                     <ul className="mt-3 space-y-2">
                                         {deskSections.map(cat => (
                                             <li key={cat.slug}>
-                                                <Link to={`/category/${cat.slug}`} className="text-[15px] text-neutral-700 hover:text-primary">{cat.name}</Link>
+                                                <Link to={categoryPath(cat.slug)} className="text-[15px] text-neutral-700 hover:text-primary">{cat.name}</Link>
                                             </li>
                                         ))}
                                     </ul>

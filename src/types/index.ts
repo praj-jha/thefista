@@ -16,12 +16,32 @@ export interface Article {
   publishedAt: string;
   // Optional 24h IST time of publication, e.g. '22:00'. Defaults to 09:00.
   publishedTime?: string;
+  // Set when a story is revised after publication (same formats as above).
+  // Drives dateModified in JSON-LD and lastmod in the sitemaps.
+  updatedAt?: string;
+  updatedTime?: string;
   readTime: string;
   isFeatured?: boolean;
   isTrending?: boolean;
+  // Fast-moving story: gets the "Developing" label and leads the ticker.
+  isBreaking?: boolean;
+  // PR / partner content. Listed in its own section and on section fronts,
+  // but never in the homepage lead package, ticker, Top Stories or Most Read.
+  isPromoted?: boolean;
+  // Search topics for this story (meta keywords + article:tag).
+  tags?: string[];
+  // 3–4 one-line takeaways: "Key points" box on the article and under the homepage lead.
+  highlights?: string[];
+  // Headline figures for the homepage "In Numbers" band, e.g. { value: '6.00%', label: 'RBI repo rate…' }.
+  stats?: { value: string; label: string }[];
+  // Dated milestones for a developing story, oldest first ("Dec 4": "Toll reaches 15").
+  timeline?: { date: string; text: string }[];
+  // Reporting this story relies on, shown under the article.
+  sources?: { name: string; url: string }[];
 }
 
 export type Category =
+  | 'india'
   | 'politics'
   | 'world'
   | 'business'
@@ -35,29 +55,6 @@ export type Category =
 
 // Editorial desks group sections in navigation and the footer.
 export type Desk = 'News' | 'World' | 'Business' | 'Science & Tech' | 'Sport' | 'Culture';
-
-export interface LiveMatch {
-  id: string;
-  sport: string;
-  tournament: string;
-  venue: string;
-  team1: {
-    name: string;
-    shortName: string;
-    flag: string;
-    score: string;
-    overs?: string;
-  };
-  team2: {
-    name: string;
-    shortName: string;
-    flag: string;
-    score: string;
-    overs?: string;
-  };
-  status: 'live' | 'completed' | 'upcoming';
-  innings?: string;
-}
 
 export interface CategoryInfo {
   id: Category;

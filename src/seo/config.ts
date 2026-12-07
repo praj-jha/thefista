@@ -1,8 +1,8 @@
 // Central SEO configuration for The Fista.
 export const SITE = {
   name: 'The Fista',
-  url: 'https://thefista.in',
   // Trailing-slash-free base. All canonical URLs are built from this.
+  url: 'https://thefista.in',
   locale: 'en_IN',
   language: 'en',
   twitter: '@thefista',
@@ -17,11 +17,12 @@ export const SITE = {
   foundingLocation: 'New Delhi, India',
 } as const;
 
-// Absolute URL helper — always produces a clean canonical from a path.
+// Absolute URL helper. Always ends in a slash to match the URLs the host
+// actually serves (see src/lib/paths.ts).
 export function absoluteUrl(path = '/'): string {
   if (path.startsWith('http')) return path;
   const clean = path.startsWith('/') ? path : `/${path}`;
-  return `${SITE.url}${clean === '/' ? '/' : clean.replace(/\/$/, '')}`;
+  return `${SITE.url}${clean.endsWith('/') ? clean : `${clean}/`}`;
 }
 
 // Resolve an image path (local like /prj.png or already absolute) to absolute.

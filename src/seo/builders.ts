@@ -2,6 +2,7 @@ import type { Article, CategoryInfo } from '../types';
 import { SITE, absoluteImage, absoluteUrl, toISODate } from './config';
 import type { SeoData } from './types';
 import { imageSrcSet, imageVariant } from '../lib/images';
+import { articlePath, categoryPath } from '../lib/paths';
 
 // Google recommends 16:9, 4:3 and 1:1 article images (each ≥ 50k pixels).
 function articleImageNodes(article: Article) {
@@ -94,7 +95,7 @@ export function buildHomeSeo(): SeoData {
 }
 
 export function buildCategorySeo(category: CategoryInfo, articles: Article[]): SeoData {
-  const url = absoluteUrl(`/category/${category.slug}`);
+  const url = absoluteUrl(categoryPath(category.slug));
   const title = `${category.name} News — Latest ${category.name} Updates | ${SITE.name}`;
   const description = `Latest ${category.name.toLowerCase()} news, analysis and updates from India and around the world, curated by ${SITE.name}.`;
 
@@ -124,7 +125,7 @@ export function buildCategorySeo(category: CategoryInfo, articles: Article[]): S
           itemListElement: articles.slice(0, 15).map((a, i) => ({
             '@type': 'ListItem',
             position: i + 1,
-            url: absoluteUrl(`/article/${a.id}`),
+            url: absoluteUrl(articlePath(a.id)),
             name: a.title,
           })),
         },
@@ -141,9 +142,10 @@ export function buildCategorySeo(category: CategoryInfo, articles: Article[]): S
 }
 
 export function buildArticleSeo(article: Article, category?: CategoryInfo): SeoData {
-  const url = absoluteUrl(`/article/${article.id}`);
+  const url = absoluteUrl(articlePath(article.id));
   const image = absoluteImage(article.imageUrl);
   const published = toISODate(article.publishedAt, article.publishedTime);
+  const modified = article.updatedAt ? toISODate(article.updatedAt, article.updatedTime) : published;
   const sectionName = category?.name || article.category;
 
   const newsArticle = {
@@ -154,8 +156,9 @@ export function buildArticleSeo(article: Article, category?: CategoryInfo): SeoD
     description: article.excerpt,
     image: articleImageNodes(article),
     datePublished: published,
-    dateModified: published,
+    dateModified: modified,
     articleSection: sectionName,
+    ...(article.tags?.length ? { keywords: article.tags.join(', ') } : {}),
     inLanguage: SITE.language,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -184,17 +187,18 @@ export function buildArticleSeo(article: Article, category?: CategoryInfo): SeoD
     preloadImageSizes: '(min-width: 1024px) 780px, 100vw',
     ogType: 'article',
     publishedTime: published,
-    modifiedTime: published,
+    modifiedTime: modified,
     author: article.author,
     section: sectionName,
-    keywords: `${sectionName}, ${article.title}, India news, ${SITE.name}`,
+    tags: article.tags,
+    keywords: [...(article.tags ?? []), sectionName, 'India news', SITE.name].join(', '),
     jsonLd: [
       newsArticle,
       {
         '@context': 'https://schema.org',
         ...breadcrumbNode([
           { name: 'Home', url: `${SITE.url}/` },
-          { name: sectionName, url: absoluteUrl(`/category/${category?.slug || article.category}`) },
+          { name: sectionName, url: absoluteUrl(categoryPath(category?.slug || article.category)) },
           { name: article.title, url },
         ]),
       },

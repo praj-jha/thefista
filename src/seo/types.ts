@@ -24,6 +24,7 @@ export interface SeoData {
   modifiedTime?: string;
   author?: string;
   section?: string;
+  tags?: string[];
   // Structured data blocks (JSON-LD)
   jsonLd?: Record<string, unknown>[];
 }

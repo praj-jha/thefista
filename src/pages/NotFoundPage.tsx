@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import Seo from '../seo/Seo';
 import { buildNotFoundSeo } from '../seo/builders';
 import { getActiveCategories } from '../data/articles';
+import { categoryPath } from '../lib/paths';
 
 export default function NotFoundPage() {
   const { pathname } = useLocation();
@@ -22,7 +23,7 @@ export default function NotFoundPage() {
           {getActiveCategories().map((cat) => (
             <Link
               key={cat.id}
-              to={`/category/${cat.slug}`}
+              to={categoryPath(cat.slug)}
               className="px-3.5 py-1.5 text-[15px] border border-neutral-300 hover:border-secondary hover:bg-secondary hover:text-white transition-colors"
             >
               {cat.name}

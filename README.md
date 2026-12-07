@@ -1,73 +1,30 @@
-# React + TypeScript + Vite
+# The Fista — thefista.in
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A news site built with React 19, Vite and Tailwind v4. Every page is **prerendered to static HTML** for SEO. Cloudflare deploys it automatically on every push to `main`.
 
-Currently, two official plugins are available:
+## ➡️ Publishing an article? Read [PUBLISHING.md](PUBLISHING.md) first.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+It is the checklist every article must pass. Most of its rules are enforced by `npm run build`.
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server |
+| `npm run check` | Run the pre-publish article checks only |
+| `npm run build` | Type-check → client build → SSR build → article checks → prerender every route + `sitemap.xml`, `news-sitemap.xml`, `rss.xml` → page checks |
+| `npm run preview` | Serve `dist/`. Open URLs **with** a trailing slash, e.g. `/article/<id>/` |
+| `npm run indexnow` | After deploying, submit recently changed URLs to IndexNow (Bing, Yandex…) |
 
-## Expanding the ESLint configuration
+## Where things live
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `src/data/articles.ts`: all articles and sections. There is no CMS. Add an object to `articles` and rebuild.
+- `src/types/index.ts`: the `Article` fields, including the flags `isBreaking`, `isFeatured`, `isTrending` and `isPromoted` (PR content).
+- `src/pages/HomePage.tsx`: front page. The lead package, ticker, Top Stories, The Latest and Most Read use editorial news only. PR pieces show in their sections lower down.
+- `src/components/Header.tsx` and `news.tsx`: masthead, scrolling headline ticker, shared story blocks.
+- `src/seo/`: titles, canonicals, Open Graph and JSON-LD (`NewsArticle`, `BreadcrumbList`, `CollectionPage`).
+- `src/lib/paths.ts`: URL helpers. Every URL ends in `/`.
+- `scripts/check-articles.mjs`: pre-publish rules (see PUBLISHING.md).
+- `scripts/prerender.mjs`: static HTML, sitemaps, RSS and per-page SEO checks.
+- `scripts/indexnow.mjs`: IndexNow submission.
+- `public/images/articles/`: self-hosted article images and their renditions.
