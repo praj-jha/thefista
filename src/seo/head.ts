@@ -17,7 +17,7 @@ export function buildMetaTags(data: SeoData): MetaTag[] {
     // Open Graph
     { property: 'og:type', content: ogType },
     { property: 'og:site_name', content: SITE.name },
-    { property: 'og:locale', content: SITE.locale },
+    { property: 'og:locale', content: data.locale || SITE.locale },
     { property: 'og:title', content: data.title },
     { property: 'og:description', content: data.description },
     { property: 'og:url', content: data.canonical },

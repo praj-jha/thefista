@@ -159,7 +159,7 @@ export function buildArticleSeo(article: Article, category?: CategoryInfo): SeoD
     dateModified: modified,
     articleSection: sectionName,
     ...(article.tags?.length ? { keywords: article.tags.join(', ') } : {}),
-    inLanguage: SITE.language,
+    inLanguage: article.language ?? SITE.language,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     author: {
@@ -186,6 +186,7 @@ export function buildArticleSeo(article: Article, category?: CategoryInfo): SeoD
     preloadImageSrcSet: imageSrcSet(article),
     preloadImageSizes: '(min-width: 1024px) 780px, 100vw',
     ogType: 'article',
+    ...(article.language ? { locale: `${article.language}_IN` } : {}),
     publishedTime: published,
     modifiedTime: modified,
     author: article.author,

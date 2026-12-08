@@ -28,6 +28,9 @@ export interface Article {
   // PR / partner content. Listed in its own section and on section fronts,
   // but never in the homepage lead package, ticker, Top Stories or Most Read.
   isPromoted?: boolean;
+  // Language of the story when it isn't English, e.g. 'hi' for Hindi. Sets
+  // lang on the article, inLanguage/og:locale and the news sitemap language.
+  language?: 'hi';
   // Search topics for this story (meta keywords + article:tag).
   tags?: string[];
   // 3–4 one-line takeaways: "Key points" box on the article and under the homepage lead.

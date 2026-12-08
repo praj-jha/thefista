@@ -47,6 +47,82 @@ const categories = [
   { id: "bollywood", name: "Bollywood", slug: "bollywood", color: "#9333EA", desk: "Culture", description: "Film, streaming, music and the people behind them." }
 ];
 const articles = [
+  // FAIVM press release, Hindi (PR — Dec 8, 2026)
+  {
+    id: "faivm-letter-pm-modi-small-traders-taxed-5-levels",
+    title: "FAIVM ने पीएम मोदी को लिखा: छोटे खुदरा व्यापारियों पर “5 स्तरों पर टैक्स, नौकरशाही की दया पर”",
+    excerpt: "FAIVM ने प्रोफेशनल टैक्स खत्म करने, पूरे देश के लिए एक ट्रेड लाइसेंस और धारा 44AD की प्रकल्पित कर दरों की समीक्षा की मांग की है।",
+    content: `<p><strong>नई दिल्ली, 8 दिसंबर 2026 —</strong> देश भर के व्यापार संगठनों और व्यापार मंडलों के राष्ट्रीय शीर्ष संगठन फेडरेशन ऑफ ऑल इंडिया व्यापार मंडल (FAIVM) ने प्रधानमंत्री नरेंद्र मोदी को पत्र लिखकर भारत के छोटे खुदरा व्यापारियों के लिए राहत की मांग की है। इस ज्ञापन पर FAIVM के राष्ट्रीय अध्यक्ष <strong>जयेंद्र तन्ना</strong> और राष्ट्रीय महासचिव <strong>सीए आर.के. गौड़</strong> ने हस्ताक्षर किए हैं।</p>
+<p>पत्र में कहा गया है कि छोटे दुकानदारों पर केंद्र, राज्य, नगर निगम और पंचायत टैक्स लगाते हैं, और अक्सर इस बात से फर्क नहीं पड़ता कि उन्हें मुनाफा हुआ है या नहीं। FAIVM ने प्रधानमंत्री से कर व्यवस्था की समीक्षा करने और खुदरा क्षेत्र के लिए स्थानीय शुल्कों को सरल बनाने का अनुरोध किया है।</p>
+<h2>“टैक्स हमारे अस्तित्व पर, मुनाफे पर नहीं”</h2>
+<p>FAIVM का मुख्य तर्क यह है कि छोटे व्यापारी पर सिर्फ दुकान चलाने के लिए टैक्स लगता है। इसके विपरीत, एक बड़ी कंपनी सभी कटौतियों के बाद केवल मुनाफे पर आयकर देती है।</p>
+<p>फेडरेशन ने उन लाभों की सूची दी है जो कॉरपोरेट्स को मिलते हैं: नई विनिर्माण इकाइयों के लिए 15% की कर दर, SEZ और PLI प्रोत्साहन, पूंजीगत सब्सिडी, स्टांप ड्यूटी में छूट, MAT क्रेडिट और घाटे का समायोजन (लॉस सेट-ऑफ)। पत्र में कहा गया है, “हम बस इतना पूछते हैं — छोटे व्यापारी को थोड़ी-सी राहत भी क्यों नहीं दी जाती?”</p>
+<h2>एक छोटी किराना दुकान हर स्तर पर क्या चुकाती है</h2>
+<p>FAIVM ने 80 लाख रुपये के टर्नओवर वाली एक किराना दुकान का उदाहरण लेकर बताया कि कानून के तहत उसे क्या-क्या चुकाना पड़ता है:</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>स्तर</th><th>व्यापारी द्वारा चुकाए जाने वाले टैक्स और शुल्क</th></tr></thead>
+  <tbody>
+    <tr><td>केंद्र</td><td>धारा 44AD के तहत आयकर, जो 6% (डिजिटल बिक्री) या 8% (नकद बिक्री) मुनाफा मानकर चलता है, भले ही वास्तविक मार्जिन 2–3% हो; CGST/IGST, या कंपोज़िशन स्कीम के तहत टर्नओवर का 1%, जिसमें न इनपुट टैक्स क्रेडिट मिलता है, न अंतर-राज्यीय बिक्री हो सकती है और न ई-कॉमर्स</td></tr>
+    <tr><td>राज्य</td><td>SGST; प्रति व्यक्ति 2,500 रुपये तक का प्रोफेशनल टैक्स, जिसमें मालिक, फर्म और हर कर्मचारी के लिए अलग-अलग पंजीकरण (महाराष्ट्र, कर्नाटक और पश्चिम बंगाल में एक व्यक्ति के लिए तीन पंजीकरण); शॉप्स एंड एस्टैब्लिशमेंट्स पंजीकरण; तंबाकू या पान के लिए एक्साइज लाइसेंस; दुकान पर 5–7% स्टांप ड्यूटी; घरेलू दरों से 1.5–2 गुना वाणिज्यिक बिजली दर, दुकान बंद रहने पर भी; 1% से 8.5% तक APMC/मंडी शुल्क</td></tr>
+    <tr><td>नगर निगम</td><td>आवासीय दर से 2–3 गुना संपत्ति कर, जो घाटे वाले साल में भी देना पड़ता है; ट्रेड लाइसेंस (दिल्ली में जून 2026 से संपत्ति कर का 15%); 800 रुपये से 15,000 रुपये सालाना तक साइनबोर्ड लाइसेंस शुल्क; जल कर, सीवरेज कर, हेल्थ लाइसेंस, FSSAI और फायर NOC</td></tr>
+    <tr><td>पंचायत (ग्रामीण व्यापारी)</td><td>महाराष्ट्र ग्राम पंचायत अधिनियम की धारा 124 जैसे राज्य पंचायत अधिनियमों के तहत भवन कर, दुकान कर, बाज़ार शुल्क, साप्ताहिक हाट शुल्क, स्वच्छता उपकर, जल दर और प्रकाश कर</td></tr>
+  </tbody>
+</table></div>
+<p>मंडी शुल्क पर पत्र में बताया गया है कि पंजाब 3% के साथ 3% RDF और 2.5% आढ़त वसूलता है, हरियाणा 6.5% और मध्य प्रदेश 2–3.5%। FAIVM का कहना है, “कॉरपोरेट मंडी के बाहर खरीद सकता है। मंडी व्यापारी नहीं कर सकता।”</p>
+<p>साइनबोर्ड के मामले में FAIVM ने बताया कि विज्ञापन कर को GST में शामिल कर दिया गया, लेकिन लाइसेंस शुल्क को नहीं, और बॉम्बे हाई कोर्ट ने 10 दिसंबर 2025 को पुणे के एक मामले में इस शुल्क को बरकरार रखा। पत्र में आगे कहा गया है कि एक ग्रामीण व्यापारी पंचायत दुकान कर, राज्य प्रोफेशनल टैक्स, GST और आयकर चुकाता है, जबकि उसी गांव में किसी कॉरपोरेट गोदाम को केवल भवन कर देना होता है।</p>
+<h2>8 से 11 पंजीकरण, 28+ फाइलिंग और 9 निरीक्षण विभाग</h2>
+<p>दो कर्मचारियों वाली एक दुकान के लिए FAIVM 8 से 11 पंजीकरण और साल में 28 से अधिक फाइलिंग गिनाता है। नौ विभाग दुकान का निरीक्षण कर सकते हैं: GST, आयकर, श्रम, नगर निगम, स्वास्थ्य, बाट एवं माप, पुलिस, अग्निशमन और APMC।</p>
+<p>एक कंपनी यही फाइलिंग अपने अनुपालन विभाग, सीए, सीएस और वकील की मदद से करती है। पत्र में कहा गया है, “व्यापारी के पास वह खुद है, उसकी पत्नी है, उसका बेटा है।” एक देरी, एक निरीक्षक या एक नोटिस पूरे दिन की बिक्री को जुर्माने और ब्याज में खत्म कर सकता है।</p>
+<p>घाटे में भी कोई राहत नहीं मिलती। संपत्ति कर, ट्रेड लाइसेंस, साइनबोर्ड शुल्क, पानी का शुल्क, बाज़ार शुल्क, प्रोफेशनल टैक्स और बिजली का फिक्स्ड चार्ज — ये सब घाटे वाले साल में भी चुकाने पड़ते हैं, जबकि घाटे में चल रही कंपनी शून्य आयकर देती है।</p>
+<h2>प्रोफेशनल टैक्स पर “ओडिशा ने रास्ता दिखाया है”</h2>
+<p>FAIVM ने 1 अप्रैल 2026 से ओडिशा द्वारा प्रोफेशनल टैक्स खत्म किए जाने को अन्य राज्यों के लिए एक मॉडल बताया है। पत्र के अनुसार, ओडिशा ने कहा था कि PT उसके अपने कर राजस्व का केवल 0.56% था और आय पर दोहरा कर लग रहा था।</p>
+<p>फेडरेशन के अपने आंकड़े दिखाते हैं कि यह राजस्व कितना छोटा है:</p>
+<ul>
+  <li>गुजरात, ओडिशा, मध्य प्रदेश और तेलंगाना में PT, एकत्रित GST के भारित औसत 0.60% के बराबर है।</li>
+  <li>अखिल भारतीय स्तर पर PT, 22.27 लाख करोड़ रुपये के सकल GST का केवल लगभग 0.45% है।</li>
+</ul>
+<p>FAIVM ने लिखा, “GST के आधे प्रतिशत से भी कम के लिए करोड़ों व्यापारियों को 20 राज्यों में अलग-अलग स्लैब, अलग-अलग तारीखों और अलग-अलग जुर्मानों वाली एक अलग PT व्यवस्था निभाने के लिए मजबूर किया जाता है।”</p>
+<h2>प्रधानमंत्री से FAIVM की पांच मांगें</h2>
+<ol>
+  <li><strong>सभी राज्यों में प्रोफेशनल टैक्स खत्म हो</strong>, या राज्यों को ओडिशा मॉडल अपनाने का निर्देश दिया जाए, और GST के 0.5% से भी कम मूल्य वाले इस शुल्क के लिए केंद्र राज्यों को मुआवजा दे।</li>
+  <li><strong>एक ट्रेड लाइसेंस, एक शुल्क, पूरा भारत।</strong> शॉप्स एक्ट के तहत पंजीकृत दुकान को उसी व्यापार के लिए अलग से नगरपालिका ट्रेड लाइसेंस, साइनबोर्ड लाइसेंस या पंचायत दुकान कर की ज़रूरत नहीं होनी चाहिए।</li>
+  <li><strong>घाटे पर कोई टैक्स नहीं।</strong> 40 लाख रुपये से कम टर्नओवर वाली दुकानों के लिए संपत्ति कर, ट्रेड लाइसेंस और साइनबोर्ड शुल्क को मिलाकर एक समेकित वार्षिक शुल्क बनाया जाए, जिसका भुगतान ऑनलाइन हो, और लिखित मंज़ूरी के बिना कोई निरीक्षक दौरा न हो।</li>
+  <li><strong>वास्तविक मुनाफे पर प्रकल्पित कर।</strong> धारा 44AD की 6% और 8% की दरों की समीक्षा हो, क्योंकि आज खुदरा मार्जिन 2–4% है।</li>
+  <li><strong>बलपूर्वक वसूली से सुरक्षा।</strong> 10,000 रुपये से कम के किसी शुल्क के लिए सुनवाई के बिना न कोई दुकान सील की जाए और न कोई लाइसेंस रद्द किया जाए।</li>
+</ol>
+<h2>“व्यापारी आत्मनिर्भर भारत की आखिरी कड़ी है”</h2>
+<p>FAIVM का तर्क है कि खुदरा क्षेत्र पूंजी-प्रधान कॉरपोरेट्स की तुलना में कहीं अधिक रोज़गार पैदा करता है। उसका कहना है कि समान निवेश पर खुदरा क्षेत्र पांच गुना अधिक रोज़गार देता है, जिसमें बड़ा हिस्सा कम औपचारिक शिक्षा वाले लोगों का है। फेडरेशन के अनुसार, कर राहत से ऐसे और अवसर खुलेंगे।</p>
+<p>पत्र में ज़ोर देकर कहा गया है कि व्यापारी कर्ज़ माफी नहीं मांग रहे, बल्कि केवल एक उचित कर व्यवस्था और उस पांच-स्तरीय कराधान से मुक्ति चाहते हैं जिससे राजस्व का लगभग 0.5% ही आता है। एक सर्वेक्षण का हवाला देते हुए FAIVM का कहना है कि पिछले कुछ वर्षों में लगभग 2 लाख खुदरा दुकानें बंद हो चुकी हैं।</p>
+<p>जयेंद्र तन्ना और सीए आर.के. गौड़ ने लिखा, “व्यापारी आत्मनिर्भर भारत की आखिरी कड़ी है। वह गरीबों को उधार देता है, कीमतें कम रखता है, सरकार से कुछ मांगे बिना रोज़गार देता है। अगर वह कागज़ी कार्रवाई से टूट गया, तो गांव में दुकान नहीं बचेगी, सिर्फ मॉल बचेगा।”</p>
+<h2>FAIVM के बारे में</h2>
+<p>फेडरेशन ऑफ ऑल इंडिया व्यापार मंडल (FAIVM) देश भर के व्यापार संगठनों और व्यापार मंडलों का राष्ट्रीय शीर्ष संगठन है। यह कराधान, लाइसेंसिंग और अनुपालन से जुड़े मुद्दों पर छोटे खुदरा व्यापारियों, किराना दुकानों और स्थानीय कारोबारियों की आवाज़ उठाता है।</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>पदाधिकारी</th><th>पद</th></tr></thead>
+  <tbody>
+    <tr><td>जयेंद्र तन्ना</td><td>चेयरमैन एवं राष्ट्रीय अध्यक्ष</td></tr>
+    <tr><td>सीए आर.के. गौड़</td><td>राष्ट्रीय महासचिव</td></tr>
+    <tr><td>सीएच कृष्णा</td><td>वाइस चेयरमैन</td></tr>
+    <tr><td>भूपेंद्र सिंह सोबती</td><td>राष्ट्रीय सहायक महासचिव; अध्यक्ष, उत्तर प्रदेश</td></tr>
+    <tr><td>श्री राजेश्वर प्रसाद पैन्यूली</td><td>कोषाध्यक्ष एवं राष्ट्रीय प्रवक्ता</td></tr>
+  </tbody>
+</table></div>
+<p><strong>पंजीकृत कार्यालय:</strong> 2/E, दूसरी मंज़िल, गोपाला टॉवर, 25 राजेंद्र प्लेस, नई दिल्ली – 110008</p>
+<p><strong>प्रशासनिक कार्यालय:</strong> 217, देविका टॉवर, चंद्र नगर, गाज़ियाबाद – 201011</p>
+<p><strong>मीडिया संपर्क:</strong> सीए आर.के. गौड़, राष्ट्रीय महासचिव · +91-93124 31238 · 0120-4159849 · faivm@faivm.in · <a href="https://www.faivm.in" target="_blank" rel="noopener sponsored">www.faivm.in</a></p>`,
+    category: "business",
+    imageUrl: "/images/articles/faivm-letter-pm-modi-small-traders-taxed-5-levels.jpg",
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: "फेडरेशन ऑफ ऑल इंडिया व्यापार मंडल (FAIVM) का बैनर, जिसमें सूट पहने संगठन के दो पदाधिकारी और संगठन का लोगो दिखाई दे रहा है",
+    imageCredit: "FAIVM",
+    author: "The Fista Desk",
+    publishedAt: "Dec 8, 2026",
+    publishedTime: "23:23",
+    readTime: "7 min read",
+    isPromoted: true,
+    language: "hi",
+    tags: ["FAIVM", "छोटे व्यापारी", "प्रोफेशनल टैक्स", "धारा 44AD", "ट्रेड लाइसेंस", "व्यापार मंडल"]
+  },
   // Odisha spurious liquor tragedy (Lead — Dec 7, 2026)
   {
     id: "odisha-balasore-spurious-liquor-deaths",
@@ -913,7 +989,7 @@ function SectionHead({ title, to, as: Tag = "h2" }) {
   ] });
 }
 function StandardStory({ article, size = "md", excerpt = false, image = true, priority = false, eager = false }) {
-  return /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), className: "story-link group block", children: [
+  return /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), lang: article.language, className: "story-link group block", children: [
     image && /* @__PURE__ */ jsx(StoryImage, { article, priority, eager, className: "aspect-[3/2] mb-3" }),
     /* @__PURE__ */ jsx(Kicker, { article }),
     /* @__PURE__ */ jsx("h3", { className: `headline-${size} mt-2 transition-colors`, children: article.title }),
@@ -922,7 +998,7 @@ function StandardStory({ article, size = "md", excerpt = false, image = true, pr
   ] });
 }
 function CompactStory({ article, image = true }) {
-  return /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), className: "story-link group flex gap-4 items-start", children: [
+  return /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), lang: article.language, className: "story-link group flex gap-4 items-start", children: [
     /* @__PURE__ */ jsxs("div", { className: "flex-1 min-w-0", children: [
       /* @__PURE__ */ jsx(Kicker, { article }),
       /* @__PURE__ */ jsx("h3", { className: "headline-sm mt-1.5 transition-colors", children: article.title }),
@@ -932,7 +1008,7 @@ function CompactStory({ article, image = true }) {
   ] });
 }
 function RankedList({ articles: articles2 }) {
-  return /* @__PURE__ */ jsx("ol", { className: "divide-y divide-neutral-200", children: articles2.map((article, idx) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), className: "story-link group flex gap-4 py-3.5", children: [
+  return /* @__PURE__ */ jsx("ol", { className: "divide-y divide-neutral-200", children: articles2.map((article, idx) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, { to: articlePath(article.id), lang: article.language, className: "story-link group flex gap-4 py-3.5", children: [
     /* @__PURE__ */ jsx("span", { className: "text-[2rem] leading-[0.9] font-bold text-primary w-7 shrink-0 tabular-nums", children: idx + 1 }),
     /* @__PURE__ */ jsxs("div", { className: "min-w-0", children: [
       /* @__PURE__ */ jsx("h3", { className: "headline-sm transition-colors", children: article.title }),
@@ -1264,7 +1340,7 @@ function buildMetaTags(data) {
     // Open Graph
     { property: "og:type", content: ogType },
     { property: "og:site_name", content: SITE.name },
-    { property: "og:locale", content: SITE.locale },
+    { property: "og:locale", content: data.locale || SITE.locale },
     { property: "og:title", content: data.title },
     { property: "og:description", content: data.description },
     { property: "og:url", content: data.canonical },
@@ -1490,7 +1566,7 @@ function buildArticleSeo(article, category) {
     dateModified: modified,
     articleSection: sectionName,
     ...article.tags?.length ? { keywords: article.tags.join(", ") } : {},
-    inLanguage: SITE.language,
+    inLanguage: article.language ?? SITE.language,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     author: {
@@ -1516,6 +1592,7 @@ function buildArticleSeo(article, category) {
     preloadImageSrcSet: imageSrcSet(article),
     preloadImageSizes: "(min-width: 1024px) 780px, 100vw",
     ogType: "article",
+    ...article.language ? { locale: `${article.language}_IN` } : {},
     publishedTime: published,
     modifiedTime: modified,
     author: article.author,
@@ -1667,7 +1744,7 @@ function HomePage() {
               /* @__PURE__ */ jsx("ul", { className: "divide-y divide-neutral-200 -mt-4 sm:mt-0", children: rest.map((a) => /* @__PURE__ */ jsx("li", { className: "py-4 sm:first:pt-0", children: /* @__PURE__ */ jsx(CompactStory, { article: a }) }, a.id)) })
             ] }) : (
               // A lone story sits side by side so it doesn't balloon to full width.
-              /* @__PURE__ */ jsxs(Link, { to: articlePath(first.id), className: "story-link group grid gap-5 sm:grid-cols-2 items-center", children: [
+              /* @__PURE__ */ jsxs(Link, { to: articlePath(first.id), lang: first.language, className: "story-link group grid gap-5 sm:grid-cols-2 items-center", children: [
                 /* @__PURE__ */ jsx(StoryImage, { article: first }),
                 /* @__PURE__ */ jsxs("div", { children: [
                   /* @__PURE__ */ jsx(Kicker, { article: first }),
@@ -1752,7 +1829,7 @@ function CategoryPage() {
       ] })
     ] }),
     lead && /* @__PURE__ */ jsx("section", { className: "container-page mt-8", "aria-label": `Top ${category.name} stories`, children: /* @__PURE__ */ jsxs("div", { className: `grid gap-8 ${secondary.length ? "lg:grid-cols-12" : ""}`, children: [
-      /* @__PURE__ */ jsxs(Link, { to: articlePath(lead.id), className: `story-link group grid gap-5 md:grid-cols-5 items-start ${secondary.length ? "lg:col-span-8" : ""}`, children: [
+      /* @__PURE__ */ jsxs(Link, { to: articlePath(lead.id), lang: lead.language, className: `story-link group grid gap-5 md:grid-cols-5 items-start ${secondary.length ? "lg:col-span-8" : ""}`, children: [
         /* @__PURE__ */ jsx(StoryImage, { article: lead, priority: true, sizes: "(min-width: 1024px) 480px, (min-width: 768px) 60vw, 100vw", className: "md:col-span-3 aspect-[3/2]" }),
         /* @__PURE__ */ jsxs("div", { className: "md:col-span-2", children: [
           /* @__PURE__ */ jsx(Kicker, { article: lead }),
@@ -1766,7 +1843,7 @@ function CategoryPage() {
     /* @__PURE__ */ jsx("div", { className: "container-page mt-12", children: /* @__PURE__ */ jsxs("div", { className: "grid lg:grid-cols-12 gap-10 lg:gap-8", children: [
       /* @__PURE__ */ jsxs("div", { className: "lg:col-span-8", children: [
         /* @__PURE__ */ jsx(SectionHead, { title: `Latest in ${category.name}` }),
-        stream.length > 0 ? /* @__PURE__ */ jsx("ul", { className: "divide-y divide-neutral-200 -mt-1", children: stream.map((a) => /* @__PURE__ */ jsx("li", { className: "py-5 first:pt-0", children: /* @__PURE__ */ jsxs(Link, { to: articlePath(a.id), className: "story-link group grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_auto] gap-4 sm:gap-6 items-start", children: [
+        stream.length > 0 ? /* @__PURE__ */ jsx("ul", { className: "divide-y divide-neutral-200 -mt-1", children: stream.map((a) => /* @__PURE__ */ jsx("li", { className: "py-5 first:pt-0", children: /* @__PURE__ */ jsxs(Link, { to: articlePath(a.id), lang: a.language, className: "story-link group grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_auto] gap-4 sm:gap-6 items-start", children: [
           /* @__PURE__ */ jsx("span", { className: "hidden sm:block meta not-italic text-[13px] pt-0.5", children: a.publishedAt }),
           /* @__PURE__ */ jsxs("div", { className: "min-w-0", children: [
             /* @__PURE__ */ jsx("h3", { className: "headline-md transition-colors", children: a.title }),
@@ -1893,7 +1970,7 @@ function ArticlePage() {
     /* @__PURE__ */ jsx(Seo, { ...buildArticleSeo(article, category) }),
     /* @__PURE__ */ jsx(ReadingProgress, {}),
     /* @__PURE__ */ jsx("div", { className: "container-page pt-6 lg:pt-10", children: /* @__PURE__ */ jsxs("div", { className: "grid lg:grid-cols-12 gap-10 lg:gap-12", children: [
-      /* @__PURE__ */ jsxs("article", { className: "lg:col-span-8 min-w-0", children: [
+      /* @__PURE__ */ jsxs("article", { lang: article.language, className: "lg:col-span-8 min-w-0", children: [
         /* @__PURE__ */ jsxs("nav", { "aria-label": "Breadcrumb", className: "flex items-center gap-2 text-[13px]", children: [
           /* @__PURE__ */ jsx(Link, { to: "/", className: "text-neutral-500 hover:text-primary", children: "Home" }),
           /* @__PURE__ */ jsx("span", { className: "text-neutral-300", children: "/" }),
@@ -2063,6 +2140,7 @@ function getNewsEntries() {
     author: a.author,
     section: getCategory(a.category)?.name ?? a.category,
     image: absoluteImage(a.imageUrl),
+    language: a.language ?? "en",
     published: publishedIso(a),
     modified: modifiedIso(a)
   }));

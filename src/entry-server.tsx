@@ -47,7 +47,7 @@ const publishedIso = (a: Article) => toISODate(a.publishedAt, a.publishedTime);
 const modifiedIso = (a: Article) => (a.updatedAt ? toISODate(a.updatedAt, a.updatedTime) : publishedIso(a));
 
 // Article metadata for the Google News sitemap and the RSS feed, newest first.
-export function getNewsEntries(): { path: string; title: string; description: string; author: string; section: string; image: string; published: string; modified: string }[] {
+export function getNewsEntries(): { path: string; title: string; description: string; author: string; section: string; image: string; language: string; published: string; modified: string }[] {
   return getLatestArticles().map((a) => ({
     path: articlePath(a.id),
     title: a.title,
@@ -55,6 +55,7 @@ export function getNewsEntries(): { path: string; title: string; description: st
     author: a.author,
     section: getCategory(a.category)?.name ?? a.category,
     image: absoluteImage(a.imageUrl),
+    language: a.language ?? 'en',
     published: publishedIso(a),
     modified: modifiedIso(a),
   }));

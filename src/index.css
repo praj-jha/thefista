@@ -3,7 +3,7 @@
 @theme {
   /* Type — one serif house face, broadsheet style. Tinos is metric-compatible
      with Times New Roman and covers devices that don't ship it (Android). */
-  --font-serif: "Times New Roman", Times, Tinos, "Liberation Serif", "Nimbus Roman", serif;
+  --font-serif: "Times New Roman", Times, Tinos, "Liberation Serif", "Nimbus Roman", "Noto Serif Devanagari", serif;
   --font-sans: var(--font-serif);
   --font-display: var(--font-serif);
   --font-cond: var(--font-serif);
@@ -206,6 +206,20 @@
     @apply my-10 py-1 pl-6 border-l-[3px] border-primary text-secondary italic text-[1.55rem] leading-[1.35];
   }
   .article-prose img { @apply my-8 w-full; }
+  /* Tables scroll sideways inside their wrapper rather than widening the page. */
+  .article-prose .table-scroll { @apply mb-8 overflow-x-auto; }
+  .article-prose table { @apply w-full border-collapse text-[1rem] leading-snug; }
+  .article-prose th { @apply bg-paper text-left font-bold text-secondary px-3 py-2.5 border border-neutral-200; }
+  .article-prose td { @apply align-top px-3 py-2.5 border border-neutral-200; }
+  .article-prose td:first-child { @apply font-bold text-secondary w-[30%]; }
+  /* Devanagari: no drop cap (it splits conjuncts) and a looser line height. */
+  .article-prose:lang(hi) { @apply leading-[1.8]; }
+  .article-prose:lang(hi) > p:first-child::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

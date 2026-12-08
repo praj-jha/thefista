@@ -118,7 +118,7 @@ export function StandardStory({ article, size = 'md', excerpt = false, image = t
     eager?: boolean;
 }) {
     return (
-        <Link to={articlePath(article.id)} className="story-link group block">
+        <Link to={articlePath(article.id)} lang={article.language} className="story-link group block">
             {image && <StoryImage article={article} priority={priority} eager={eager} className="aspect-[3/2] mb-3" />}
             <Kicker article={article} />
             <h3 className={`headline-${size} mt-2 transition-colors`}>{article.title}</h3>
@@ -131,7 +131,7 @@ export function StandardStory({ article, size = 'md', excerpt = false, image = t
 // Text on the left, small thumbnail on the right — for dense lists.
 export function CompactStory({ article, image = true }: { article: Article; image?: boolean }) {
     return (
-        <Link to={articlePath(article.id)} className="story-link group flex gap-4 items-start">
+        <Link to={articlePath(article.id)} lang={article.language} className="story-link group flex gap-4 items-start">
             <div className="flex-1 min-w-0">
                 <Kicker article={article} />
                 <h3 className="headline-sm mt-1.5 transition-colors">{article.title}</h3>
@@ -148,7 +148,7 @@ export function RankedList({ articles }: { articles: Article[] }) {
         <ol className="divide-y divide-neutral-200">
             {articles.map((article, idx) => (
                 <li key={article.id}>
-                    <Link to={articlePath(article.id)} className="story-link group flex gap-4 py-3.5">
+                    <Link to={articlePath(article.id)} lang={article.language} className="story-link group flex gap-4 py-3.5">
                         <span className="text-[2rem] leading-[0.9] font-bold text-primary w-7 shrink-0 tabular-nums">{idx + 1}</span>
                         <div className="min-w-0">
                             <h3 className="headline-sm transition-colors">{article.title}</h3>

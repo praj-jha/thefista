@@ -17,6 +17,8 @@ export interface SeoData {
   preloadImageSrcSet?: string;
   preloadImageSizes?: string;
   ogType?: 'website' | 'article';
+  // Open Graph locale when it differs from the site default (e.g. hi_IN).
+  locale?: string;
   robots?: string;
   keywords?: string;
   // Article-specific

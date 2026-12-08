@@ -46,6 +46,7 @@ Add the new article object **at the top** of the `articles` array.
 | `readTime` | 🤖 `"4 min read"` (about 230 words per minute). |
 | `tags` | 🤖 3–6 phrases readers will actually type into Google ("RBI repo rate hike", "home loan EMI"). |
 | `sources` | 🤖 Required for editorial news. https links only. |
+| `language` | 👤 Set `'hi'` for Hindi stories (leave it out for English). This sets the article's `lang`, the Hindi font, `inLanguage`, `og:locale` and the news-sitemap language. Keep `id` in English kebab-case for clean URLs. Tables go inside `<div class="table-scroll">` so they scroll sideways on phones. |
 | `highlights` | 👤 Recommended for every news story. 3–4 one-line takeaways. Shown as **Key points** at the top of the article and under the homepage lead. Google often uses summary lists like this for snippets. |
 | `stats` | 👤 Optional. 1–2 headline figures, e.g. `{ value: '6.00%', label: 'RBI repo rate after a 50 bps hike' }`. They fill the homepage **In Numbers** band (shown once 2+ figures exist). Every number must appear in the article text. |
 | `timeline` | 👤 For `isBreaking` stories. Dated steps, oldest first (`{ date: 'Dec 6', text: 'Police put the toll at 41' }`). They fill the **Tracking this story** box beside the lead. Add a step each time you update the story. |
@@ -56,7 +57,7 @@ The homepage banners fill themselves from these fields. The red **Developing sto
 
 - 🤖 Self-hosted: `public/images/articles/<id>.jpg` at **1600×900** (16:9), plus `-800.jpg` (800×450), `-4x3.jpg` (1200×900) and `-1x1.jpg` (1200×1200). Google uses all three ratios in Top Stories and Discover.
 - 🤖 Width at least 1200px (required for large Discover cards). The main file must be **under 300KB**, or WhatsApp won't show a preview.
-- 🤖 `imageWidth`, `imageHeight`, `imageAlt` and `imageCredit` are required. Third-party photos also need `imageSourceUrl` and `imageLicenseUrl`.
+- 🤖 `imageWidth`, `imageHeight`, `imageAlt` and `imageCredit` are required. Third-party photos also need `imageSourceUrl` and `imageLicenseUrl`. The exception is PR content using the client's own handout image: credit it to the client (e.g. `imageCredit: 'FAIVM'`) and keep their written OK to use it.
 - 👤 `imageAlt` describes **what the photo shows**, not the headline.
 - 👤 **Only use photos we own or that have a free licence** (Wikimedia Commons, GODL-India, Unsplash). Never take photos from other news sites. That brings DMCA takedowns, and Google removes pages that get them.
 

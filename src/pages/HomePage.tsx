@@ -202,7 +202,7 @@ export default function HomePage() {
                                             </div>
                                         ) : (
                                             // A lone story sits side by side so it doesn't balloon to full width.
-                                            <Link to={articlePath(first.id)} className="story-link group grid gap-5 sm:grid-cols-2 items-center">
+                                            <Link to={articlePath(first.id)} lang={first.language} className="story-link group grid gap-5 sm:grid-cols-2 items-center">
                                                 <StoryImage article={first} />
                                                 <div>
                                                     <Kicker article={first} />

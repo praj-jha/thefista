@@ -107,7 +107,7 @@ const newsItems = newsEntries
     <news:news>
       <news:publication>
         <news:name>The Fista</news:name>
-        <news:language>en</news:language>
+        <news:language>${a.language}</news:language>
       </news:publication>
       <news:publication_date>${a.published}</news:publication_date>
       <news:title>${xml(a.title)}</news:title>

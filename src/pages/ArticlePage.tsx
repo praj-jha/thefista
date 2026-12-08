@@ -128,7 +128,7 @@ export default function ArticlePage() {
 
             <div className="container-page pt-6 lg:pt-10">
                 <div className="grid lg:grid-cols-12 gap-10 lg:gap-12">
-                    <article className="lg:col-span-8 min-w-0">
+                    <article lang={article.language} className="lg:col-span-8 min-w-0">
                         {/* Breadcrumb */}
                         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px]">
                             <Link to="/" className="text-neutral-500 hover:text-primary">Home</Link>

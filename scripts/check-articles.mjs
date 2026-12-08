@@ -81,7 +81,8 @@ for (const a of articles) {
   else if (a.imageWidth < 1200) rule(`image is ${a.imageWidth}px wide; Google Discover needs at least 1200px`);
   if (!a.imageAlt?.trim()) rule('missing imageAlt (describe the photo, not the headline)');
   if (!a.imageCredit?.trim()) rule('missing imageCredit');
-  else if (a.imageCredit !== 'The Fista' && (!a.imageSourceUrl || !a.imageLicenseUrl)) {
+  // PR pieces may use the client's own handout image, credited to the client.
+  else if (a.imageCredit !== 'The Fista' && !a.isPromoted && (!a.imageSourceUrl || !a.imageLicenseUrl)) {
     rule('third-party photos need imageSourceUrl and imageLicenseUrl');
   }
 
