@@ -47,6 +47,44 @@ const categories = [
   { id: "bollywood", name: "Bollywood", slug: "bollywood", color: "#9333EA", desk: "Culture", description: "Film, streaming, music and the people behind them." }
 ];
 const articles = [
+  // Preeti Prerna Foundation interview (PR — Dec 9, 2026)
+  {
+    id: "preeti-prerna-foundation-adopt-school-prashant-negi",
+    title: "Preeti Prerna Foundation to Adopt a School on the Fourth Death Anniversary of Educationist Preeti Prashant",
+    excerpt: "Prashant Negi’s Preeti Prerna Foundation will adopt a school for underprivileged children and run a mentorship programme built on five well-beings.",
+    content: `<p><strong>New Delhi:</strong> Four years after the passing of educationist Preeti Prashant, who lost her life to acute blood cancer, her husband, educationist, theatre activist and filmmaker Prashant Negi, is marking her death anniversary with a commitment. Preeti, who worked on the frontline in Delhi, Dubai and Mumbai and contributed to education at an international level, is remembered through the Preeti Prerna Foundation, which Prashant founded in her memory.</p>
+<p>On this day, the Foundation announces that it will adopt a school for children from underprivileged backgrounds and bring a mentorship programme, built on five well-beings, to its students. Prashant Negi spoke to Naman Arora of The Fista. Excerpts from the conversation:</p>
+<h2>The vision behind the mentorship programme</h2>
+<p><strong>Naman Arora, The Fista:</strong> What is the vision behind the mentorship programme you are launching in her name?</p>
+<p><strong>Prashant Negi:</strong> The inspiration behind my life and this programme is my beloved wife, the late Ms. Preeti Prashant, who completed her journey in this life due to acute blood cancer. In mythology, a man crossed a vast ocean for his love. In the previous century, another carved a path through a mountain for his. For my love, and for the promise I made to Preeti, I aspire to build India’s most impactful and experimental school, one with the potential to influence India’s education policies.</p>
+<p>The Mentorship Programme is an extension of the conversations I shared with Preeti, an exceptionally passionate educationist. It is the manifestation of our shared dreams for the future of education in India.</p>
+<h2>Why adopt a school, and the five well-beings</h2>
+<p><strong>Naman Arora, The Fista:</strong> Why adopt a school, and how will you care for the students’ well-being?</p>
+<p><strong>Prashant Negi:</strong> On Preeti’s fourth death anniversary, we made a solemn commitment to carry rays of hope and light into the darker lanes of society and adopt a school serving children from underprivileged backgrounds. That is where we will implement our complete mentorship programme.</p>
+<p>It focuses on five dimensions of well-being: academic, cultural, emotional, physical and, most importantly, spiritual well-being, a dimension almost entirely ignored by our education system. We are already conducting well-being workshops in government schools across Nangloi, Noida and Faridabad, which help us understand children’s realities and aspirations. Our objective is a model of holistic education that nurtures not just academically successful students, but balanced, compassionate, confident and purposeful human beings.</p>
+<h2>“Let children live their childhood”</h2>
+<p><strong>Naman Arora, The Fista:</strong> What is the one change you hope to see in these children?</p>
+<p><strong>Prashant Negi:</strong> Although we have brought children into this world, we do not own their personalities or have the right to dictate who they should become. They have their own identities, dreams and individuality. I want every child to spread their wings and fly freely, and I want us to be facilitators of that flight rather than obstacles in it.</p>
+<p>Unfortunately, our education system often crushes that natural desire, wanting every child to enter a race and compete endlessly. We want children to breathe freely, discover their uniqueness and take flight on their own terms. If there is one change I wish to see, it is this: let children live their childhood, discover their true selves and fly without fear.</p>
+<h2>Preeti Prashant’s legacy: “A Hope for Life”</h2>
+<p><strong>Naman Arora, The Fista:</strong> What legacy do you hope Preeti leaves behind through this foundation?</p>
+<p><strong>Prashant Negi:</strong> Preeti was an exceptional educationist who touched the lives of hundreds of children. Her life was short, but her impact was profound. Through the Preeti Prerna Foundation, we are carrying that forward, extending her love, values and educational philosophy to countless more children.</p>
+<p>The Foundation’s logo, designed by our daughter, Anantriksh Negi, carries a tagline that defines our philosophy: “A Hope for Life.” I hope Preeti’s legacy becomes much bigger than a name or a foundation. I want it to become a movement that brings hope, opportunities and compassion into children’s lives through education.</p>
+<h2>About the Preeti Prerna Foundation</h2>
+<p>Founded by Prashant Negi in memory of his wife, educationist Preeti Prashant, the Foundation runs well-being workshops in government schools across Nangloi, Noida and Faridabad. Its tagline is “A Hope for Life.”</p>`,
+    category: "education",
+    imageUrl: "/images/articles/preeti-prerna-foundation-adopt-school-prashant-negi.jpg",
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: "Two group photos: school students in green and white uniforms cheering in a classroom with their mentors, and a large group of students in white and orange posing on an auditorium stage",
+    imageCredit: "Preeti Prerna Foundation",
+    author: "Naman Arora",
+    publishedAt: "Dec 9, 2026",
+    publishedTime: "17:20",
+    readTime: "4 min read",
+    isPromoted: true,
+    tags: ["Preeti Prerna Foundation", "Prashant Negi", "Preeti Prashant", "school adoption", "student well-being", "holistic education"]
+  },
   // FAIVM press release, Hindi (PR — Dec 8, 2026)
   {
     id: "faivm-letter-pm-modi-small-traders-taxed-5-levels",
