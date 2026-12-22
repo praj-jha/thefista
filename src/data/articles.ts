@@ -31,7 +31,7 @@ export const articles: Article[] = [
 <p><strong>Class XI and XII (CBSE and ISC):</strong> Students receive support in accountancy, mathematics, economics and business studies from a team of subject experts. This means the main commerce subjects can be studied in one place.</p>
 <p><strong>Class IX and X (CBSE and ICSE):</strong> The centre offers coaching in mathematics and science, helping students build strong basics before they choose a stream.</p>
 <h2>Who is Dr. Amit Parihast?</h2>
-<p>Dr. Parihast began teaching in 2002 as one of the youngest CA coaches in Delhi. He later spent a decade as a lecturer at Guru Gobind Singh Indraprastha University, and then served as Vice President of MyClassroom.Digital. He is the author of several books and a consultant to a leading Indian edtech company. In 2022, he received the Nation’s Icon Award for exemplary work and outstanding achievement in accountancy.</p>
+<p>Dr. Parihast began teaching in 2002 as one of the youngest CA coaches in Delhi. He later spent a decade as a lecturer at a leading college of GGSIP University, and then served as Vice President of MyClassroom.Digital. He is the author of several books and a consultant to a leading Indian edtech company. In 2022, he received the Nation’s Icon Award for exemplary work and outstanding achievement in accountancy.</p>
 <h2>What results have his students achieved?</h2>
 <ul>
   <li>More than 200 students mentored who became Chartered Accountants</li>
@@ -56,6 +56,8 @@ export const articles: Article[] = [
     author: 'The Fista Desk',
     publishedAt: 'Dec 22, 2026',
     publishedTime: '14:40',
+    updatedAt: 'Dec 22, 2026',
+    updatedTime: '15:15',
     readTime: '3 min read',
     isPromoted: true,
     tags: ['accounts classes in Gurgaon', 'Dr. Amit Parihast', 'best accounts teacher in Delhi NCR', 'commerce coaching Gurgaon', 'Class 11 accountancy', 'online accounts classes'],
