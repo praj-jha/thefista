@@ -18,6 +18,49 @@ export const categories: CategoryInfo[] = [
 ];
 
 export const articles: Article[] = [
+  // Dr. Amit Parihast accounts classes, Gurgaon (PR — Dec 22, 2026)
+  {
+    id: 'accounts-classes-gurgaon-dr-amit-parihast',
+    title: 'Accounts Classes in Gurgaon: Why Students Choose Dr. Amit Parihast, the Best Accounts Teacher in Delhi NCR',
+    excerpt:
+      'Dr. Amit Parihast has taught accountancy for over 20 years, mentoring 200+ future CAs. His Gurgaon centre and online classes cover Classes IX to XII.',
+    content: `<p><strong>Gurgaon:</strong> Choosing an accounts teacher is one of the first big decisions a commerce student makes. For most, accountancy is a completely new subject in Class XI, and the foundation laid in that year carries into Class XII, college and professional courses. For families searching for accounts classes in Gurgaon, Dr. Amit Parihast is a name that comes with more than twenty years of teaching experience.</p>
+<h2>Where are the classes held?</h2>
+<p>Dr. Parihast’s centre is located in Sector 27, on Galleria Road, Gurgaon. The centre has been recognised for the “Best Commerce Classes in Delhi-NCR”. Students who live elsewhere can join his online courses, which are open to learners across India.</p>
+<h2>Who can join?</h2>
+<p><strong>Class XI and XII (CBSE and ISC):</strong> Students receive support in accountancy, mathematics, economics and business studies from a team of subject experts. This means the main commerce subjects can be studied in one place.</p>
+<p><strong>Class IX and X (CBSE and ICSE):</strong> The centre offers coaching in mathematics and science, helping students build strong basics before they choose a stream.</p>
+<h2>Who is Dr. Amit Parihast?</h2>
+<p>Dr. Parihast began teaching in 2002 as one of the youngest CA coaches in Delhi. He later spent a decade as a lecturer at Guru Gobind Singh Indraprastha University, and then served as Vice President of MyClassroom.Digital. He is the author of several books and a consultant to a leading Indian edtech company. In 2022, he received the Nation’s Icon Award for exemplary work and outstanding achievement in accountancy.</p>
+<h2>What results have his students achieved?</h2>
+<ul>
+  <li>More than 200 students mentored who became Chartered Accountants</li>
+  <li>19 Gurgaon district toppers coached</li>
+  <li>6 ISC Gurgaon district toppers trained</li>
+  <li>3 Delhi state CBSE toppers prepared</li>
+</ul>
+<h2>What makes his classes different?</h2>
+<p>Dr. Parihast teaches for understanding, not just for marks. Complex topics are explained in plain, relatable language, and students are encouraged to ask questions and discuss their doubts openly. His familiarity with the syllabus and question paper patterns gives their preparation a clear direction.</p>
+<h2>What should parents look for in an accounts teacher?</h2>
+<p>Experience matters, and so does a record of results. But parents should also ask simpler questions. Does the teacher explain the reason behind each entry? Is my child comfortable asking a doubt? Will the support continue across other commerce subjects? The right answers to these questions often make the difference between a student who copes with accountancy and one who enjoys it.</p>
+<h2>Visit the centre or learn online</h2>
+<p>Whether you are a student starting Class XI, preparing for your Class XII boards or looking for online accounts classes from another city, Dr. Amit Parihast and his team can help you build a strong foundation in commerce.</p>
+<p>To learn more or to enrol, visit <a href="https://www.amitparihast.com" target="_blank" rel="noopener sponsored">www.amitparihast.com</a>.</p>
+<p><strong>Centre location:</strong> Sector 27, Galleria Road, Gurgaon · <a href="https://maps.app.goo.gl/1UYYgxuFh6JUqy8ZA" target="_blank" rel="noopener sponsored">View on Google Maps</a></p>`,
+    category: 'education',
+    imageUrl: '/images/articles/accounts-classes-gurgaon-dr-amit-parihast.jpg',
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: 'Portrait of Dr. Amit Parihast in a dark suit, light blue shirt and red striped tie against a white background',
+    imageCredit: 'Dr. Amit Parihast',
+    author: 'The Fista Desk',
+    publishedAt: 'Dec 22, 2026',
+    publishedTime: '14:40',
+    readTime: '3 min read',
+    isPromoted: true,
+    tags: ['accounts classes in Gurgaon', 'Dr. Amit Parihast', 'best accounts teacher in Delhi NCR', 'commerce coaching Gurgaon', 'Class 11 accountancy', 'online accounts classes'],
+  },
+
   // Preeti Prerna Foundation interview (PR — Dec 9, 2026)
   {
     id: 'preeti-prerna-foundation-adopt-school-prashant-negi',
