@@ -18,6 +18,50 @@ export const categories: CategoryInfo[] = [
 ];
 
 export const articles: Article[] = [
+  // Delhi Pariwarik Manch 'Akhand Jyot' + No Ordinary Man launch, Dwarka (PR — Dec 23, 2026)
+  {
+    id: 'delhi-pariwarik-manch-akhand-jyot-dwarka-no-ordinary-man',
+    title: 'Delhi Pariwarik Manch Hosts ‘Akhand Jyot’ in Dwarka; Memoir ‘No Ordinary Man’ Released',
+    excerpt:
+      'A prayer for world peace and the launch of 19-year-old Ishaan Priyadarshi’s memoir No Ordinary Man marked ‘Akhand Jyot — Maa Ka Bulawa’ in Dwarka.',
+    content: `<p><strong>Dwarka, New Delhi:</strong> A collective prayer for world peace and the release of a teenage author’s memoir were the highlights of ‘Akhand Jyot — Maa Ka Bulawa’, held on 20 December 2026 at Vivanta by Taj, Dwarka.</p>
+<p>The programme took place under the auspices of Delhi Pariwarik Manch and was organised by Sri Vaidya Ayurveda and SS Swami Foundation.</p>
+<h2>Event at a glance</h2>
+<ul>
+  <li><strong>Programme:</strong> Akhand Jyot — Maa Ka Bulawa</li>
+  <li><strong>Venue:</strong> Vivanta by Taj, Dwarka, New Delhi</li>
+  <li><strong>Book released:</strong> <em>No Ordinary Man</em> by Ishaan Priyadarshi</li>
+  <li><strong>Publisher:</strong> ASEES Publication</li>
+  <li><strong>Special guests:</strong> Shri Gopal Rai and Dr. Sameer Bhati</li>
+</ul>
+<h2>Speakers stress family harmony</h2>
+<p>Shri Satish Kumar Swami, founder member of the Manch, said the first step towards world peace is harmony in marriage and family life.</p>
+<p>Dr. Sonia, who conceived the initiative, said it was intended to support families coping with everyday pressures. Prayer and Ayurveda, she said, are the means through which it hopes to bring them peace of mind.</p>
+<h2>Memoir by 19-year-old released</h2>
+<p><em>No Ordinary Man</em> is the first book by Ishaan Priyadarshi, 19, who is studying Ayurveda at Guru Gobind Singh Indraprastha University. The cover describes the work as a memoir. The launch formed part of the main programme, bringing a literary debut to an occasion centred on prayer and family values.</p>
+<p>The book’s cover pairs heavy black lettering with a handwritten ‘No’ in blue and a red asterisk. The author’s name appears below the title, with the ASEES Publication emblem at the foot.</p>
+<h2>Who attended?</h2>
+<p>Shri Gopal Rai, a senior leader of the Aam Aadmi Party, and Dr. Sameer Bhati, of Star Imaging and Path Lab, attended as special guests. Also present was Saurav Kumar, co-founder of Broomees.</p>
+<h2>What is the ‘Dampatya Se Vishwa Shanti Ki Or’ campaign?</h2>
+<p>Shri Swami and Dr. Sonia are at the forefront of the Manch’s ongoing campaign, ‘Dampatya Se Vishwa Shanti Ki Or’ (From Married Life Towards World Peace).</p>
+<p>According to the Manch, compassionate conduct between husband and wife is the foundation of a peaceful and prosperous home. It holds that such homes strengthen society, bring the nation together and help humanity flourish worldwide.</p>
+<p>The campaign also calls for children to be raised in a secure, fear-free environment. The Manch has appealed to the public for full cooperation, urging people to set aside discrimination, jealousy, hostility and pride in favour of love and togetherness.</p>
+<p>The forum presents these as connected goals. In its view, a child’s sense of safety, a family’s well-being and a nation’s unity all depend on how people treat those closest to them. The organisers announced that the initiative will continue after the Dwarka event.</p>
+<p><strong>Media enquiries:</strong> info@delhipariwarikmanch.org</p>`,
+    category: 'india',
+    imageUrl: '/images/articles/delhi-pariwarik-manch-akhand-jyot-dwarka-no-ordinary-man.jpg',
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: 'Book launch poster showing Ishaan Priyadarshi in a circular portrait, the cover of his memoir No Ordinary Man, and an elderly man with a long white beard',
+    imageCredit: 'Delhi Pariwarik Manch',
+    author: 'The Fista Desk',
+    publishedAt: 'Dec 23, 2026',
+    publishedTime: '20:00',
+    readTime: '2 min read',
+    isPromoted: true,
+    tags: ['Delhi Pariwarik Manch', 'Akhand Jyot Dwarka', 'No Ordinary Man memoir', 'Ishaan Priyadarshi', 'Dampatya Se Vishwa Shanti Ki Or'],
+  },
+
   // Dr. Amit Parihast accounts classes, Gurgaon (PR — Dec 22, 2026)
   {
     id: 'accounts-classes-gurgaon-dr-amit-parihast',
